@@ -216,3 +216,16 @@ Next: Phase 1 (3DEP + NAIP geometry) and Phase 2 (`gsplat` training on HSC) are 
 | 3 SH view-dependent colour, 3 GPU radix for >1 M, 4 exports (.ply/.spz/3D Tiles) | open — wait on real trained scenes (Phase 2) |
 
 Cost: < 1 ms per frame; 12.2 ms (82 fps) at 1920×1080 MSAA×4 on M1 Pro. Receipt: `~/work/receipts/xcode-claude-metal-phase3-4-2026-11-26.md`.
+
+### Round 3 status (2026-11-26, late)
+
+| Item | Status |
+|---|---|
+| GPU radix sort | done: 4-bit LSD radix, 16-bit log-depth keys, 4 passes; 1M keys 3.7 ms; bitonic retired |
+| Indexed 4-vertex splat quads | done: 1M synthetic splats 35.4 → 23.3 ms (28 → 43 fps) |
+| 16×16 tile compute rasterizer | open — needed to reach 60 fps at 1M (quad path is fragment/vertex bound) |
+| Inria .ply loader + SH degree 3 + georef sidecar | done (Kit + app, tested); `.spz` deferred |
+| Click probe + PNG/CSV/GeoJSON exports | done; cross-section curtain and SVG open |
+| Interop exports (.ply/.spz/3D Tiles out) | open — waits on trained scenes |
+
+Receipt: `~/work/receipts/xcode-claude-metal-round3-max-2026-11-26.md`.

@@ -204,3 +204,6 @@ Next: Phase 1 Route A (projected EPSG:8826 groundwater flow with ESPAM 2.2 param
 - 0.7 KGE in UI: done in MetalSplat4D's validation drawer (shared data); the drawer recomputes KGE from flagged observed months and matches `nexus_5d_summary.json` for all 7 stations.
 - 4 visual fidelity: solar sun (month + hour), sun-intensity-scaled lighting and aerial perspective added to the Nexus terrain; sky-following background.
 - Data note: `historic_1895_2026_monthly.json` field `eia_demand_mwh` holds daily MWh (the solver divides by 24); rename or document it.
+
+### Round 3 note (2026-11-26, late)
+- GPU groundwater PDE and in-app ensemble were proposed for the renderer and **declined**: the SI groundwater solver belongs in the Rust lane (Phase 1 Route A); the renderer will display exported heads (potentiometric mesh, Darcy vectors) and ensemble P05–P50–P95 rather than host a second model.
