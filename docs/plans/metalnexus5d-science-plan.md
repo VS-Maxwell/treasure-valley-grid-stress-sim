@@ -207,3 +207,7 @@ Next: Phase 1 Route A (projected EPSG:8826 groundwater flow with ESPAM 2.2 param
 
 ### Round 3 note (2026-11-26, late)
 - GPU groundwater PDE and in-app ensemble were proposed for the renderer and **declined**: the SI groundwater solver belongs in the Rust lane (Phase 1 Route A); the renderer will display exported heads (potentiometric mesh, Darcy vectors) and ensemble P05–P50–P95 rather than host a second model.
+
+### Polish sprint note (2026-11-26, night)
+- Camera pitch sign fixed (was rendering from below the terrain); `--capture-beauty` added (`nexus5d_strata_cutaway.png`).
+- Nexus HDR/sky/bloom and Smoked Crystal chrome remain open; the 4 m corridor orthos are only in MetalSplat4D so far.

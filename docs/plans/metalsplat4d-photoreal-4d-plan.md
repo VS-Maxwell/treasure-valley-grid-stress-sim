@@ -229,3 +229,11 @@ Cost: < 1 ms per frame; 12.2 ms (82 fps) at 1920×1080 MSAA×4 on M1 Pro. Receip
 | Interop exports (.ply/.spz/3D Tiles out) | open — waits on trained scenes |
 
 Receipt: `~/work/receipts/xcode-claude-metal-round3-max-2026-11-26.md`.
+
+### Polish sprint status (2026-11-26, night)
+- **Camera bug fixed in both apps:** the view matrix rotated by −pitch, placing the eye under the terrain (mirrored basin) in every
+  prior screenshot. Standard `Rx(pitch)` now; beauty captures inspected.
+- Done: 4 m corridor orthos (16 slices, year cross-fade) + 128² micro-DSM meshes, HIFLD 230–500 kV catenary ribbons, half-res bloom,
+  spring camera + 3 tours, Smoked Crystal 3-zone chrome with 15 px floor and Tab cinematic, `--capture-beauty` (4 + 1 PNGs),
+  xcodebuild Release pipeline. Receipt: `~/work/receipts/polish-autorun-2026-11-26.md`.
+- Open: contact AO, snow/shoreline, SH/export items from Round 3, tile rasterizer, MetalNexus5D chrome/HDR parity.
