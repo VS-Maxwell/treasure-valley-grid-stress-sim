@@ -34,3 +34,6 @@ growth layers), and public-domain lidar and imagery cover the whole Treasure Val
    sun and sky from real date/time, HDR tone mapping, shadows, water reflections.
 
 Each plan ends with acceptance criteria so progress can be checked, not argued.
+
+**Status 2026-11-26:** Phase 0 of both plans is deployed and verified on the workstation
+(`verify-workhorse` all gates, `uofi-tv-verify` OK). See the Status section at the end of each plan.

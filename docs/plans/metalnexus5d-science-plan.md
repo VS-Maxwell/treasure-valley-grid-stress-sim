@@ -184,3 +184,18 @@ vertical axis means what it looks like.
    bridge; start the IDWR data request for Route B in parallel.
 3. Phase 2 ensemble and the per-well observation fix.
 4. Phase 3 scenarios, then Phase 4/5 as the visuals from the splat plan mature.
+
+## 6. Status (2026-11-26)
+
+| Item | Status |
+|---|---|
+| 0.1 index labeling | done |
+| 0.2 model output visible by default | done |
+| 0.3 integer worldline slider | done (Antigravity) |
+| 0.4 data-driven reservoir fill / snowline | done (Antigravity, `series_keyframes`) |
+| 0.5 Mercator-correct ortho UVs + mipmaps | done |
+| 0.6 async compute, background hot reload | done; `waitUntilCompleted` remains only in `--headless-bench` |
+| 0.7 KGE and bands in UI | open |
+| 0.8 CRS in summary/tensor | `crs` recorded in `nexus_5d_summary.json` (Antigravity); tensor header still raw |
+
+Next: Phase 1 Route A (projected EPSG:8826 groundwater flow with ESPAM 2.2 parameters) is in progress in the Antigravity lane.

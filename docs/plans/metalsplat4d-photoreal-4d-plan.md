@@ -184,3 +184,20 @@ and is the initialization for real splats.
 3. Phase 3 lighting/sky (independent of data; large visual gain).
 4. Phase 2 with a drone capture of Boise downtown; expand to the other sites.
 5. Phase 4 exports and validation as each site lands.
+
+## 6. Status (2026-11-26)
+
+Phase 0 is deployed on the workstation; see `~/work/receipts/xcode-claude-metal-phase0-2026-11-26.md`.
+
+| Item | Status |
+|---|---|
+| 0.1 chaos off by default | done (Antigravity) |
+| 0.2 depth sort | done: CPU sort (Antigravity), then GPU bitonic sort each frame (Claude) |
+| 0.3 single datum + exaggeration uniform | done; ground splats now within 0.01–0.07 units of the mesh (was ~0.7); `inbox_*` scenes from `drone2map-4d.py` still on a third normalization |
+| 0.4 HDR + ACES + exposure | done (rgba16Float, MSAA×4, sRGB drawable) |
+| 0.5 frustum cull, sigma clamp, MSAA, Mercator UVs, mipmaps | done |
+| 0.6 neutral byte, race, `scale_1`, stratum wrap | neutral byte and race fixed; `scale_1` and stratum-5 wrap still open in `gsplat-esri.py` |
+| 0.7 GPU timing + rendering bench | done: 67,584 splats, 1920×1080, 11–14 ms GPU/frame (72–88 fps) on M1 Pro |
+| 0.8 CRS/units in manifest | open |
+
+Next: Phase 1 (3DEP + NAIP geometry) and Phase 2 (`gsplat` training on HSC) are assigned to the Antigravity lane.
