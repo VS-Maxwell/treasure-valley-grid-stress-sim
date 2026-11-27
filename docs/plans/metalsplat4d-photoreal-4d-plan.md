@@ -201,3 +201,18 @@ Phase 0 is deployed on the workstation; see `~/work/receipts/xcode-claude-metal-
 | 0.8 CRS/units in manifest | open |
 
 Next: Phase 1 (3DEP + NAIP geometry) and Phase 2 (`gsplat` training on HSC) are assigned to the Antigravity lane.
+
+### Phase 3 / 4 status (2026-11-26, later the same day)
+
+| Item | Status |
+|---|---|
+| 3 sun and sky from date/time | done: solar position from 4D month + solar hour at Boise; analytic sky with sun disc; dusk/night response |
+| 3 atmosphere | done: height-dependent aerial perspective (haze slider) |
+| 3 shadows | done: 16-tap height-field directional shadows on terrain, buildings, water, splats |
+| 3 water | done: Fresnel sky reflection + shadowed sun specular; aerated rapids |
+| 3 Mip-Splatting | done: 3D filter + 0.1 px² 2D filter with opacity compensation |
+| 4 uncertainty shown, not hidden | done: fade driven by calibration p05/p95 bands; HUD states band and how many stations sit at the clamp |
+| 4 validation view | done: Charts drawer (observed vs simulated, train/holdout, ribbons, KGE) + station markers; `--validation-report` reproduces the solver's KGE for all 7 stations |
+| 3 SH view-dependent colour, 3 GPU radix for >1 M, 4 exports (.ply/.spz/3D Tiles) | open — wait on real trained scenes (Phase 2) |
+
+Cost: < 1 ms per frame; 12.2 ms (82 fps) at 1920×1080 MSAA×4 on M1 Pro. Receipt: `~/work/receipts/xcode-claude-metal-phase3-4-2026-11-26.md`.

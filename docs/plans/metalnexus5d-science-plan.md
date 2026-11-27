@@ -199,3 +199,8 @@ vertical axis means what it looks like.
 | 0.8 CRS in summary/tensor | `crs` recorded in `nexus_5d_summary.json` (Antigravity); tensor header still raw |
 
 Next: Phase 1 Route A (projected EPSG:8826 groundwater flow with ESPAM 2.2 parameters) is in progress in the Antigravity lane.
+
+### Later on 2026-11-26
+- 0.7 KGE in UI: done in MetalSplat4D's validation drawer (shared data); the drawer recomputes KGE from flagged observed months and matches `nexus_5d_summary.json` for all 7 stations.
+- 4 visual fidelity: solar sun (month + hour), sun-intensity-scaled lighting and aerial perspective added to the Nexus terrain; sky-following background.
+- Data note: `historic_1895_2026_monthly.json` field `eia_demand_mwh` holds daily MWh (the solver divides by 24); rename or document it.
