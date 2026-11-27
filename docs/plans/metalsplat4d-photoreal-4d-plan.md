@@ -237,3 +237,22 @@ Receipt: `~/work/receipts/xcode-claude-metal-round3-max-2026-11-26.md`.
   spring camera + 3 tours, Smoked Crystal 3-zone chrome with 15 px floor and Tab cinematic, `--capture-beauty` (4 + 1 PNGs),
   xcodebuild Release pipeline. Receipt: `~/work/receipts/polish-autorun-2026-11-26.md`.
 - Open: contact AO, snow/shoreline, SH/export items from Round 3, tile rasterizer, MetalNexus5D chrome/HDR parity.
+
+### City context (2026-11-26, late night) — "the rest of the city, the streets and the pump sites"
+- New fetcher `tools/city-layers` (installed as `uofi-city-layers`): per corridor, **USA Structures** footprints with measured
+  HEIGHT (FEMA/ORNL, public domain; via Esri Living Atlas with the user's key), **OpenStreetMap streets** (ODbL, footways excluded),
+  **IDWR Water Right Points of Diversion** (pumping sites, cfs) and **IDWR Wells** (gpm, depth, static water level). Output
+  `dist/layers/city/*.geojson` + `city_manifest.json` (sources, licenses, SHA-256, OCAP-excluded rows). Fetched: 73,031 buildings,
+  16,529 streets, 8,644 PODs, 7,260 wells across the four corridors (Boise alone: 32,724 / 7,858 / 3,543 / 1,991).
+- Finding: the previous `esri_usa_structures_3d.json` was **generated**, not fetched (1,200 square rings tagged
+  `Kuna_Meta_Corridor`, `yr_est: 2024`); the downtown BLD3 mesh had 3,600 buildings at an exaggerated scale.
+- Renderer: footprints ear-clipped and extruded at measured height on the corridor micro-DSM (walls with window pattern, roofs by
+  occupancy class); streets as width-by-class ribbons; PODs/wells as rate-scaled markers (magenta = ground water, blue = surface,
+  orange = wells); click-probe reports the nearest POD/well (right number, owner, rate, depth). Legacy towers/ribbons hide at
+  street level. Cost: +5 ms per frame at the downtown camera with all 73k buildings.
+- Camera: close-range mode (zoom to 250 m, near plane scales with distance), street-level presets (Downtown, Boise State campus,
+  Lucky Peak Dam, Micron) that switch to **true 1× vertical scale** and orbit a ground point; basin presets return to the authored ≈26×.
+- Verified by inspecting `--capture-beauty` output (downtown golden hour, Lucky Peak noon).
+- Not done: building heights from OSM where USA Structures lacks them (10 % of footprints use occupancy defaults); municipal
+  water-utility pump stations (not public data — IDWR PODs/wells are the public record of pumping); MetalNexus5D does not draw
+  the city layers yet.
