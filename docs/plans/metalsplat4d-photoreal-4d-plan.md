@@ -256,3 +256,6 @@ Receipt: `~/work/receipts/xcode-claude-metal-round3-max-2026-11-26.md`.
 - Not done: building heights from OSM where USA Structures lacks them (10 % of footprints use occupancy defaults); municipal
   water-utility pump stations (not public data — IDWR PODs/wells are the public record of pumping); MetalNexus5D does not draw
   the city layers yet.
+- Heights follow-up (later): `osm_buildings` layer + `fill-heights` (OSM height/levels → per-class median → default); OSM
+  coverage is thin in Boise (30 of 3,374 gaps), so the class median carries the rest. MetalNexus5D city layers were ported by the
+  other agent; not duplicated here.
