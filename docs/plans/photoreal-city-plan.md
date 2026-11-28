@@ -78,6 +78,15 @@ key and their terms forbid caching/redistribution, so they are not in this plan.
 Step 1 (shadows + NAIP roof colours + SSAO). It needs no new heavy downloads except NAIP crops for the footprints, it is all
 renderer work in my lane, and it changes every screenshot. Step 2 next, because the 1 m ground is what everything else sits on.
 
+## Status (2026-11-27)
+- **Step 1 delivered, IV&V PASS-WITH-FINDINGS** (receipt `~/work/receipts/step1-photoreal-2026-11-27.md`): sun shadow map
+  for buildings (4096², PCF, tiled casters, close range only), NAIP draped on ground + roofs in the 4 corridors (2022+ epochs),
+  half-res SSAO, thin street-scale power lines, frustum-culled building tiles. Downtown 15.5 ms (was 12.6 without Step 1).
+- Open: distance culling/LOD (frustum culling alone still draws 93 % of buildings) moves into Step 2; roof ΔE acceptance
+  needs a nadir render-vs-NAIP harness; facades and cascades deferred.
+- NAIP fetch fix: the ImageServer keeps pixels square and grows the extent, so the fetcher now asks for the box's aspect and
+  records the returned extent.
+
 ## Notes
 - Performance budget: the downtown view is 20.9 ms today with 103k buildings drawn everywhere; Step 2's culling/LOD has to land
   with Step 1 or the frame time doubles.
