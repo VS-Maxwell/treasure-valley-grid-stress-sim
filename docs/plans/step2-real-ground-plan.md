@@ -34,6 +34,16 @@ Tooling: `rasterio 1.5.2` (bundled libgdal) in `~/venvs/sci`, `gdalwarp`/`gdalbu
   describes a "Teamwork M5 live deploy to uofi-mbp", which is the likely candidate. Before installing anything, check the live
   file's mtime and content against the expected base (as done for Step 1), and keep every change as a re-appliable patch.
 
+## Status (2026-11-27, evening)
+- **Done:** Day 0 fixes and 2c building cells, installed. Downtown 10.0 ms (was 15.5), BSU 9.1 ms (was 17.9), basin 12.0 ms (was 19.7).
+  Street views draw 17–27 % of building vertices (was 93 %).
+- **Done:** 2a tiler for Boise (`tools/ground-tiles`): 1463 tiles, RMSE 0.011 m, seams exact.
+- **Both independently reviewed:** IV&V PASS-WITH-FINDINGS. Receipt `~/work/receipts/step2-day0-cells-tiler-2026-11-27.md`.
+- **New major finding:** the existing Boise corridor and basin DSMs read about 130–150 m high, with 70–85 m scatter (checked
+  against USGS EPQS). They set the ground under buildings, roads and pump sites today. 2b therefore has to move *all* ground
+  heights (terrain, `groundRel`, terrain shadows) onto the 3DEP tiles, not only the near-camera mesh.
+- **Next:** 2b renderer tile streaming, then the other 3 corridors through the tiler.
+
 ## Design
 
 ### 2a. Offline tiler — `uofi-city-layers ground` (new command)
