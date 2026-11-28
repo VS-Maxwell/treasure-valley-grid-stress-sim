@@ -33,6 +33,17 @@ Every root cause below was measured today, not guessed.
   - Colour seams between the corridor and basin imagery.
   - Then water (NHDPlus HR) and the Hillaire sky.
 
+- **2026-11-28, round C installed** (IV&V PASS-WITH-FINDINGS; receipt `~/work/receipts/roundC-smooth-sharp-2026-11-28.md`):
+  - Esri basin imagery, correctly registered.
+  - Curved horizon.
+  - Physically based sky.
+  - 0.5–1 m ground across the metro.
+  - Roofs fixed.
+  - 1440p flight: no runs of hitches (worst run 2 frames, was 53).
+  - **Next (round D):**
+    - Ground: one seamless ground (no dither or orange band), wires no longer hidden, roads faded over imagery.
+    - Buildings: roofs from the 0.5 m tiles, facade materials and windows, roof shapes.
+
 ## Workstreams, in order of payoff
 ### V1 — Ground truth and true scale (biggest single fix)
 - Replace the basin DEM with **USGS 3DEP**. The ImageServer is keyless and the 1 arc-second product covers the whole basin.
