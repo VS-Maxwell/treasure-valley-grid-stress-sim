@@ -56,6 +56,19 @@ Every root cause below was measured today, not guessed.
     - GPU headroom.
     - 3D trees from NAIP NDVI plus canopy height.
 
+- **2026-11-28, round E installed** (IV&V PASS-WITH-FINDINGS; receipt `~/work/receipts/roundE-atmosphere-trees-2026-11-28.md`):
+  - Calibrated haze (~175 km visual range).
+  - 756k 3D trees.
+  - A proper dusk.
+  - Night lamp pools.
+  - Real building heights in Photo mode.
+  - **Next (round F):**
+    - The far-ground colour seam.
+    - The 3 km tree edge.
+    - Tree placement and variety.
+    - Sharper 50 m ground.
+    - Commercial roof materials.
+
 ## Workstreams, in order of payoff
 ### V1 — Ground truth and true scale (biggest single fix)
 - Replace the basin DEM with **USGS 3DEP**. The ImageServer is keyless and the 1 arc-second product covers the whole basin.
