@@ -44,6 +44,18 @@ Every root cause below was measured today, not guessed.
     - Ground: one seamless ground (no dither or orange band), wires no longer hidden, roads faded over imagery.
     - Buildings: roofs from the 0.5 m tiles, facade materials and windows, roof shapes.
 
+- **2026-11-28, round D installed** (IV&V PASS-WITH-FINDINGS; receipt `~/work/receipts/roundD-buildings-ground-2026-11-28.md`):
+  - Buildings: real facades and windows, gable and hip roofs, sharp roofs.
+  - Ground: one seamless surface.
+  - Night: sky, moon and stars.
+  - Space view.
+  - **Next (round E):**
+    - Calibrated atmosphere (150–200 km visual range) with ray in-scatter.
+    - A civil-twilight dusk ramp and night building lighting.
+    - Vegetation kept off roofs.
+    - GPU headroom.
+    - 3D trees from NAIP NDVI plus canopy height.
+
 ## Workstreams, in order of payoff
 ### V1 — Ground truth and true scale (biggest single fix)
 - Replace the basin DEM with **USGS 3DEP**. The ImageServer is keyless and the 1 arc-second product covers the whole basin.
