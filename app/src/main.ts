@@ -17,7 +17,6 @@ import { loadTvgwfmBottoms } from "./data/loadTvgwfmBottoms";
 import { loadTvgwfmGrid } from "./data/loadTvgwfmGrid";
 import { loadTvgwfmHeads } from "./data/loadTvgwfmHeads";
 import { loadTvgwfmTimeseries } from "./data/loadTvgwfmTimeseries";
-import { loadStatewideMaster } from "./data/loadStatewideMaster";
 import { InputController } from "./input/InputController";
 import { CanvasFallbackRenderer } from "./render/CanvasFallbackRenderer";
 import type {
@@ -134,15 +133,9 @@ async function boot(): Promise<void> {
             : "Unknown EIA regional energy load error",
       })),
     loadEnergyScreening(),
-    loadStatewideMaster()
-      .then((statewide) => ({ statewide, error: null }))
-      .catch((error: unknown) => ({
-        statewide: null,
-        error:
-          error instanceof Error
-            ? error.message
-            : "Unknown statewide master load error",
-      })),
+    // The statewide master pack is unreviewed and stays out of every build:
+    // importing its loader would make Vite emit the JSON into dist/assets.
+    Promise.resolve({ statewide: null, error: null }),
     loadModelSettings(),
     loadSnakeRiver()
       .then((network) => ({ network, error: null }))
