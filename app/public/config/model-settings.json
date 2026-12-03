@@ -1,0 +1,57 @@
+{
+  "_readme": [
+    "EDIT ME. Change a value, save, and reload the page. No rebuild is needed.",
+    "If a value is invalid the model ignores it and uses its built-in default, so a typo cannot break the model.",
+    "Keys that start with an underscore are notes and are ignored.",
+    "See START_HERE.md for what each setting does."
+  ],
+  "start": {
+    "_options_scene": "time | water | energy | nexus | risk | record | learning",
+    "scene": "water",
+    "year": 2026,
+    "_options_energyScenario": "base | dc25 | dc50 | all25 | all50 | drought | n1",
+    "energyScenario": "base"
+  },
+  "timeline": {
+    "playStepYears": 25,
+    "playIntervalMs": 300
+  },
+  "terrain": {
+    "_note": "Visual height scale only (0.1 to 3). The elevation data is unchanged.",
+    "displayHeightScale": 0.66
+  },
+  "camera": {
+    "home": [112, 92, 132],
+    "target": [0, -2, 0]
+  },
+  "layers": {
+    "dams": true,
+    "hydroDams": true,
+    "energyPlants": true,
+    "espamGrid": true,
+    "espamHeads": true,
+    "tvgwfmHeads": true,
+    "aquiferBottoms": true,
+    "measuredWells": true,
+    "screeningBranches": true
+  },
+  "snakeRiver": {
+    "enabled": true,
+    "showTributaries": true,
+    "showGauges": true,
+    "mainstemColor": "#3fd0ff",
+    "tributaryColor": "#2f8fd8",
+    "_note_width": "Ribbon widths are display sizes in scene units (1 unit is about 2.9 km east-west). Not to scale.",
+    "mainstemWidth": 0.9,
+    "tributaryWidth": 0.45,
+    "gaugeColor": "#aaf3ff",
+    "gaugeNoRecordColor": "#6b7f8c",
+    "_note_gauge": "Gauge bar height = annual mean flow / gaugeCfsPerUnitHeight. Lower the number for taller bars.",
+    "gaugeCfsPerUnitHeight": 1500,
+    "_note_headline": "USGS site number shown in the Water panel. 13269000 is Snake River at Weiser.",
+    "headlineGaugeSiteNo": "13269000"
+  },
+  "sceneText": {
+    "_note": "Optional. Override the panel text of any scene, for example: \"water\": { \"title\": \"My title\", \"copy\": \"My description\" }"
+  }
+}

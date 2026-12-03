@@ -1,4 +1,5 @@
 import { SCENE_CONTENT } from "../simulation/sceneContent";
+import { gaugeFlow, type SnakeRiverNetwork } from "../data/snakeRiver";
 import { ENERGY_SCENARIOS } from "../data/energyScreening";
 import type { EnergyScreeningModel } from "../data/energyScreening";
 import type { EiaHydropower } from "../data/eiaHydropower";
@@ -103,6 +104,49 @@ export class HudController {
   readonly #fatal = required<HTMLElement>("#fatal");
   #esriGateway: EsriGatewayState | null = null;
   #esriImageryActive = false;
+  #snakeRiver: SnakeRiverNetwork | null = null;
+  #snakeRiverError: string | null = null;
+  #snakeHeadlineSite = "13269000";
+
+  setSnakeRiver(
+    network: SnakeRiverNetwork | null,
+    error: string | null,
+    headlineSiteNo: string,
+  ): void {
+    this.#snakeRiver = network;
+    this.#snakeRiverError = error;
+    this.#snakeHeadlineSite = headlineSiteNo;
+  }
+
+  #snakeRiverEvidence(year: number): HTMLElement[] {
+    const network = this.#snakeRiver;
+    if (!network)
+      return [
+        this.#heading("Snake River"),
+        this.#paragraph(
+          `The Snake River layer is off or unavailable${this.#snakeRiverError ? `: ${this.#snakeRiverError}` : "."}`,
+        ),
+      ];
+    const label =
+      network.truth_state === "observed"
+        ? "USGS observed"
+        : "SYNTHETIC · hand-edited values";
+    const rows = network.gauges.map((gauge) => {
+      const flow = gaugeFlow(gauge, year);
+      return `${gauge.name} (USGS ${gauge.site_no}): ${
+        flow.forYear
+          ? `${Math.round(flow.cfs).toLocaleString()} cfs in ${year}`
+          : `no record for ${year}; period mean ${Math.round(flow.cfs).toLocaleString()} cfs`
+      }`;
+    });
+    return [
+      this.#heading(`Snake River · ${label}`),
+      this.#paragraph(
+        `${network.rivers.map((river) => river.name).join(", ")} are drawn from USGS NLDI / NHDPlusV2 main-path flowlines, simplified for display; ribbon width is not to scale. Bars at ${network.gauges.length} USGS stream gauges show calendar-year mean discharge for the timeline year and turn grey where no record exists for that year. These are regulated flows as measured. No river routing, reservoir operation or water-rights accounting is simulated, and nothing here is a forecast.`,
+      ),
+      ...rows.map((row) => this.#paragraph(row)),
+    ];
+  }
 
   constructor(
     store: SimulationStore,
@@ -322,6 +366,24 @@ export class HudController {
         { value: "11,236", label: "ESPAM active cells" },
         { value: String(selectedEspamSlice.year), label: "ESPAM head slice" },
       ];
+    if (scene === "water" && this.#snakeRiver) {
+      const gauge =
+        this.#snakeRiver.gauges.find(
+          (entry) => entry.site_no === this.#snakeHeadlineSite,
+        ) ?? this.#snakeRiver.gauges[0];
+      if (gauge) {
+        const flow = gaugeFlow(gauge, year);
+        metrics = [
+          ...metrics,
+          {
+            value: `${Math.round(flow.cfs).toLocaleString()} cfs`,
+            label: flow.forYear
+              ? `${gauge.name.toLowerCase()} · ${year} mean`
+              : `${gauge.name.toLowerCase()} · period mean (no ${year} record)`,
+          },
+        ];
+      }
+    }
     if (scene === "energy" && this.#regionalDams)
       metrics = [
         ...metrics,
@@ -626,6 +688,7 @@ export class HudController {
           ? `${this.#regionalDams.manifest.dam_count.toLocaleString()} current USACE NID records are loaded across the full 119°W–111°W, 42°N–46°N scene. An official NLDI/NHDPlusV2 directed graph resolves ${this.#regionalDams.manifest.connected_dam_count.toLocaleString()} dams upstream of ${this.#regionalDams.manifest.target_outlet.name}; ${this.#regionalDams.manifest.outside_dam_count.toLocaleString()} are outside that receiving system and ${this.#regionalDams.manifest.unresolved_dam_count.toLocaleString()} remain unresolved. Of ${this.#regionalDams.manifest.hydroelectric_purpose_count.toLocaleString()} hydroelectric-purpose dams, ${this.#regionalDams.manifest.connected_hydroelectric_purpose_count.toLocaleString()} have a verified hydrologic path. This does not prove Treasure Valley water delivery or electrical interconnection.`
           : `The USACE dam layer is unavailable${this.#damLoadError ? `: ${this.#damLoadError}` : "."}`,
       ),
+      ...this.#snakeRiverEvidence(state.year),
       this.#heading("EIA hydropower inventory"),
       this.#paragraph(
         this.#eiaHydropower
