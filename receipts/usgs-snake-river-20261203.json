@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "usgs-snake-river-sources-v1",
+  "created_at": "2026-12-03T10:33:00Z",
+  "retrieval_note": "Fetched with curl from the public USGS services listed per object; no credential used.",
+  "objects": [
+    {
+      "file": "snake_um.json",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/comid/24193082/navigation/UM/flowlines?f=json&distance=1500",
+      "bytes": 294724,
+      "sha256": "0a664b367d64371ff98456c4ad5df410c6707cdeadd64eeda649f46f523bde36"
+    },
+    {
+      "file": "snake_dm.json",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/comid/24193082/navigation/DM/flowlines?f=json&distance=320",
+      "bytes": 80985,
+      "sha256": "3a4d16b546caeabf357023202cafa8d588ef74884a0c1ac5ca40818d52f1174f"
+    },
+    {
+      "file": "boise_um.json",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-13213000/navigation/UM/flowlines?f=json&distance=400",
+      "bytes": 114122,
+      "sha256": "46cdda619c868f729711a27e2446c15c8ad6598428db460680bd1a443a6ad24a"
+    },
+    {
+      "file": "payette_um.json",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-13251000/navigation/UM/flowlines?f=json&distance=400",
+      "bytes": 38280,
+      "sha256": "dc60fe8ba0d1983ead014a3149217746be230b162271b3d8c16ba8b737731e29"
+    },
+    {
+      "file": "owyhee_um.json",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-13183000/navigation/UM/flowlines?f=json&distance=500",
+      "bytes": 199578,
+      "sha256": "7d6a978501f763bc0a5c238dba9cc1797ca2630ebdcd0406d5a7bc0ffa68cf93"
+    },
+    {
+      "file": "henrys_um.json",
+      "url": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-13056500/navigation/UM/flowlines?f=json&distance=300",
+      "bytes": 72680,
+      "sha256": "b53970136a230dc0bc69ad25b3dd2cd3a336737f35a487e68c110a3bb90fec0e"
+    },
+    {
+      "file": "stats.rdb",
+      "url": "https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=13037500,13069500,13088000,13154500,13172500,13269000,13290450,13213000&statReportType=annual&statTypeCd=mean&parameterCd=00060",
+      "bytes": 30906,
+      "sha256": "f4cd5b1f450919f896c5f0646a54686159eabea4929a6cdc6ccbc9ad1b6a5649"
+    },
+    {
+      "file": "sites.rdb",
+      "url": "https://waterservices.usgs.gov/nwis/site/?format=rdb&sites=13037500,13069500,13088000,13154500,13172500,13269000,13290450,13213000&siteOutput=expanded",
+      "bytes": 4942,
+      "sha256": "50e487e4dca574ea6a04684baaa6e1a100211946ac664a5922b930efe04dc071"
+    }
+  ],
+  "packed_output": {
+    "path": "app/public/data/usgs-snake-river-network-v1.json",
+    "bytes": 54033,
+    "sha256": "5efa60ba69f8e704f7a97436e85ac34d43f9072b640b1373367025c670ceacc0"
+  }
+}

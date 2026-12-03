@@ -1,12 +1,4 @@
 # Build the Vite cockpit and deploy only the compiled dist/ output to Pages.
-#
-# The previous version of this workflow uploaded the entire repository as
-# static content, so GitHub Pages served the old single-file `index.html` +
-# `watchdog.js` + `legacy.html` iframe shell instead of the modular
-# application. That shell loaded a multi-megabyte legacy document into a
-# hidden iframe via `srcdoc`, which is the confirmed cause of the entry
-# screen freeze (see docs/CRASH_INVESTIGATION.md). Those files have been
-# removed; this workflow now builds app/ with Vite and publishes dist/ only.
 name: Deploy Treasure Valley cockpit to Pages
 
 on:

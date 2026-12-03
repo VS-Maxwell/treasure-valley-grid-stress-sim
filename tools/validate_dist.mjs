@@ -32,6 +32,8 @@ for (const requiredExtension of [".html", ".js", ".css", ".json"]) {
 }
 if (names.some((name) => name === ".env" || name.endsWith("/.env")))
   failures.push("dist contains an .env file");
+if (names.some((name) => name.includes("statewide_master")))
+  failures.push("dist contains the unreviewed statewide master pack");
 if (names.some((name) => name.endsWith(".ts") && !name.endsWith(".d.ts")))
   failures.push("dist contains TypeScript source");
 

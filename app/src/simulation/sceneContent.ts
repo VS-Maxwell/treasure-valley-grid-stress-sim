@@ -1,4 +1,5 @@
 import type { SceneId } from "../contracts";
+import type { ModelSettings } from "../settings";
 
 export interface SceneContent {
   readonly eyebrow: string;
@@ -77,3 +78,15 @@ export const SCENE_CONTENT: Record<SceneId, SceneContent> = {
     ],
   },
 };
+
+/** Apply optional text overrides from config/model-settings.json. */
+export function applySceneTextOverrides(
+  overrides: ModelSettings["sceneText"],
+): void {
+  const editable = SCENE_CONTENT as Record<SceneId, SceneContent>;
+  for (const [scene, text] of Object.entries(overrides) as [
+    SceneId,
+    Partial<SceneContent>,
+  ][])
+    editable[scene] = { ...editable[scene], ...text };
+}

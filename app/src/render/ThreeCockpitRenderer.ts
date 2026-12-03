@@ -32,6 +32,8 @@ import {
   type RegionalTerrain,
 } from "../data/regionalTerrain";
 import type { RendererAdapter, RendererCallbacks } from "./RendererAdapter";
+import { gaugeFlow, type SnakeRiverNetwork } from "../data/snakeRiver";
+import { DEFAULT_SETTINGS, type ModelSettings } from "../settings";
 import { GaussianSplatLayer } from "./GaussianSplatLayer";
 
 const TERRAIN_WIDTH = 230;
@@ -127,6 +129,13 @@ export class ThreeCockpitRenderer implements RendererAdapter {
   #espamHeadSliceIndex = -1;
   #running = false;
   #resizeObserver: ResizeObserver | null = null;
+  #settings: ModelSettings = DEFAULT_SETTINGS;
+  #snakeRiver: SnakeRiverNetwork | null = null;
+  #snakeRiverGroup: THREE.Group | null = null;
+  #snakeGaugeBars: THREE.Mesh<
+    THREE.CylinderGeometry,
+    THREE.MeshBasicMaterial
+  >[] = [];
 
   constructor(
     container: HTMLElement,
@@ -394,12 +403,194 @@ export class ThreeCockpitRenderer implements RendererAdapter {
     this.#sun.color.set(
       state.climateScenario === "heat-drought-2050" ? 0xffc08a : 0xfff0d1,
     );
+    this.#applyLayerSettings();
+    this.#updateSnakeRiver(state);
     this.#requestRender(2);
   }
 
+  /** Apply the hand-editable settings file (config/model-settings.json). */
+  applySettings(settings: ModelSettings): void {
+    this.#settings = settings;
+    this.#scene.scale.y = settings.terrain.displayHeightScale;
+    this.focusHome();
+  }
+
+  /** Add the USGS Snake River lines and gauge bars; call once after construction. */
+  setSnakeRiver(network: SnakeRiverNetwork | null): void {
+    if (this.#snakeRiverGroup) {
+      this.#snakeRiverGroup.traverse((object) => {
+        if (object instanceof THREE.Mesh) {
+          object.geometry.dispose();
+          (object.material as THREE.Material).dispose();
+        }
+      });
+      this.#scene.remove(this.#snakeRiverGroup);
+    }
+    this.#snakeRiver = network;
+    this.#snakeRiverGroup = null;
+    this.#snakeGaugeBars = [];
+    const options = this.#settings.snakeRiver;
+    if (!network || !options.enabled) return;
+    const group = new THREE.Group();
+    group.name = "usgs-snake-river-network";
+    for (const river of network.rivers) {
+      const mainstem = river.role === "mainstem";
+      if (!mainstem && !options.showTributaries) continue;
+      const mesh = this.#riverRibbon(
+        river.lines,
+        mainstem ? options.mainstemWidth : options.tributaryWidth,
+        mainstem ? options.mainstemColor : options.tributaryColor,
+      );
+      if (!mesh) continue;
+      mesh.name = `usgs-nhdplus-river-${river.id}`;
+      mesh.renderOrder = mainstem ? 6 : 5;
+      group.add(mesh);
+    }
+    if (options.showGauges)
+      for (const gauge of network.gauges) {
+        const point = this.#projectPosition([gauge.longitude, gauge.latitude]);
+        const geometry = new THREE.CylinderGeometry(0.5, 0.5, 1, 14);
+        geometry.translate(0, 0.5, 0);
+        const bar = new THREE.Mesh(
+          geometry,
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.9 }),
+        );
+        bar.position.set(point.x, point.y, point.z);
+        bar.name = `usgs-nwis-gauge-${gauge.site_no}`;
+        bar.renderOrder = 7;
+        this.#snakeGaugeBars.push(bar);
+        group.add(bar);
+      }
+    this.#snakeRiverGroup = group;
+    this.#scene.add(group);
+  }
+
+  #riverRibbon(
+    lines: readonly (readonly (readonly [number, number])[])[],
+    width: number,
+    color: string,
+  ): THREE.Mesh | null {
+    const bounds = this.#gridBounds;
+    const half = width / 2;
+    const maxStep = 0.6;
+    const vertices: number[] = [];
+    const indices: number[] = [];
+    const drapedY = (x: number, z: number): number => {
+      const longitude =
+        bounds.west + (x / 230 + 0.5) * (bounds.east - bounds.west);
+      const latitude =
+        bounds.south + (-z / 150 + 0.5) * (bounds.north - bounds.south);
+      return this.#projectPosition([longitude, latitude]).y - 0.3;
+    };
+    for (const line of lines) {
+      // Densify so the ribbon follows the terrain between source vertices.
+      const path: { x: number; z: number }[] = [];
+      for (let index = 0; index < line.length; index += 1) {
+        const point = projectPosition(line[index]!, bounds);
+        const previous = path.at(-1);
+        if (previous) {
+          const steps = Math.ceil(
+            Math.hypot(point.x - previous.x, point.z - previous.z) / maxStep,
+          );
+          for (let step = 1; step < steps; step += 1)
+            path.push({
+              x: previous.x + ((point.x - previous.x) * step) / steps,
+              z: previous.z + ((point.z - previous.z) * step) / steps,
+            });
+        }
+        path.push({ x: point.x, z: point.z });
+      }
+      if (path.length < 2) continue;
+      const base = vertices.length / 3;
+      for (let index = 0; index < path.length; index += 1) {
+        const before = path[Math.max(0, index - 1)]!;
+        const after = path[Math.min(path.length - 1, index + 1)]!;
+        const dx = after.x - before.x;
+        const dz = after.z - before.z;
+        const length = Math.hypot(dx, dz) || 1;
+        const nx = (-dz / length) * half;
+        const nz = (dx / length) * half;
+        const here = path[index]!;
+        const centerY = drapedY(here.x, here.z);
+        for (const side of [-1, 1]) {
+          const x = here.x + nx * side;
+          const z = here.z + nz * side;
+          // Never let a bank sink below the channel centre line.
+          vertices.push(x, Math.max(centerY, drapedY(x, z)), z);
+        }
+        if (index > 0) {
+          const a = base + (index - 1) * 2;
+          indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+        }
+      }
+    }
+    if (indices.length === 0) return null;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(vertices, 3),
+    );
+    geometry.setIndex(indices);
+    return new THREE.Mesh(
+      geometry,
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(color),
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.95,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4,
+      }),
+    );
+  }
+
+  #updateSnakeRiver(state: SimulationState): void {
+    if (!this.#snakeRiverGroup || !this.#snakeRiver) return;
+    const options = this.#settings.snakeRiver;
+    this.#snakeRiverGroup.traverse((object) => {
+      if (
+        object instanceof THREE.Mesh &&
+        object.name.startsWith("usgs-nhdplus")
+      )
+        (object.material as THREE.MeshBasicMaterial).opacity =
+          state.scene === "water" || state.scene === "nexus" ? 0.95 : 0.6;
+    });
+    this.#snakeGaugeBars.forEach((bar, index) => {
+      const gauge = this.#snakeRiver!.gauges[index];
+      if (!gauge) return;
+      const flow = gaugeFlow(gauge, state.year);
+      bar.scale.y = Math.max(0.05, flow.cfs / options.gaugeCfsPerUnitHeight);
+      bar.material.color.set(
+        flow.forYear ? options.gaugeColor : options.gaugeNoRecordColor,
+      );
+      bar.material.opacity = flow.forYear ? 0.92 : 0.4;
+    });
+  }
+
+  #applyLayerSettings(): void {
+    const layers = this.#settings.layers;
+    const hide = (object: THREE.Object3D | null, on: boolean): void => {
+      if (object && !on) object.visible = false;
+    };
+    hide(this.#damPoints, layers.dams);
+    hide(this.#hydroDamPoints, layers.hydroDams);
+    hide(this.#eiaHydropowerPoints, layers.energyPlants);
+    hide(this.#eiaRegionalEnergyPoints, layers.energyPlants);
+    hide(this.#espamGridLines, layers.espamGrid);
+    hide(this.#espamHeadSurface, layers.espamHeads);
+    hide(this.#measuredWellPoints, layers.measuredWells);
+    hide(this.#screeningBranchLines, layers.screeningBranches);
+    this.#headMeshes.forEach((mesh) => hide(mesh, layers.tvgwfmHeads));
+    this.#aquiferBottomMeshes.forEach((mesh) =>
+      hide(mesh, layers.aquiferBottoms),
+    );
+  }
+
   focusHome(): void {
-    this.#camera.position.set(112, 92, 132);
-    this.#controls.target.set(0, -2, 0);
+    this.#camera.position.set(...this.#settings.camera.home);
+    this.#controls.target.set(...this.#settings.camera.target);
     this.#controls.update();
     this.#requestRender(10);
   }

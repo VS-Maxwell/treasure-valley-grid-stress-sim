@@ -18,6 +18,10 @@ projects/lemhi/sources/<source-location>/<year>/full-sends/
 See [the Lemhi archive guide](projects/lemhi/README.md) for naming, provenance,
 and intake rules.
 
+## Editing this model
+
+See [START_HERE.md](START_HERE.md): run with `Start Model.command`, change settings in `app/public/config/model-settings.json`, and edit the Snake River layer in `app/public/data/usgs-snake-river-network-v1.json`.
+
 ## What runs now
 
 The built application is the only public entry point:

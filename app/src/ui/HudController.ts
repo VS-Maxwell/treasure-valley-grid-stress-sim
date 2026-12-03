@@ -1,4 +1,5 @@
 import { SCENE_CONTENT } from "../simulation/sceneContent";
+import { gaugeFlow, type SnakeRiverNetwork } from "../data/snakeRiver";
 import { ENERGY_SCENARIOS } from "../data/energyScreening";
 import type { EnergyScreeningModel } from "../data/energyScreening";
 import type { EiaHydropower } from "../data/eiaHydropower";
@@ -22,6 +23,8 @@ import type { EsriGatewayState } from "../services/esriGateway";
 import type { EnergyScenario, SceneId, SimulationState } from "../contracts";
 import type { SimulationStore } from "../simulation/SimulationStore";
 
+import type { StatewideMasterData } from "../data/loadStatewideMaster";
+
 export interface HudActions {
   readonly explore: () => void;
   readonly follow: () => void;
@@ -29,6 +32,7 @@ export interface HudActions {
   readonly stress: () => void;
   readonly inspect: () => void;
   readonly ask: () => void;
+  readonly statewide: () => void;
 }
 
 function required<T extends HTMLElement>(selector: string): T {
@@ -71,6 +75,8 @@ export class HudController {
   readonly #espamHeadLoadError: string | null;
   readonly #energyScreening: EnergyScreeningModel;
   readonly #actions: HudActions;
+  readonly #statewideMaster: StatewideMasterData | null;
+  readonly #statewideError: string | null;
   readonly #app = required<HTMLElement>("#app");
   readonly #loading = required<HTMLElement>("#loading");
   readonly #loadingDetail = required<HTMLElement>("#loading-detail");
@@ -98,6 +104,49 @@ export class HudController {
   readonly #fatal = required<HTMLElement>("#fatal");
   #esriGateway: EsriGatewayState | null = null;
   #esriImageryActive = false;
+  #snakeRiver: SnakeRiverNetwork | null = null;
+  #snakeRiverError: string | null = null;
+  #snakeHeadlineSite = "13269000";
+
+  setSnakeRiver(
+    network: SnakeRiverNetwork | null,
+    error: string | null,
+    headlineSiteNo: string,
+  ): void {
+    this.#snakeRiver = network;
+    this.#snakeRiverError = error;
+    this.#snakeHeadlineSite = headlineSiteNo;
+  }
+
+  #snakeRiverEvidence(year: number): HTMLElement[] {
+    const network = this.#snakeRiver;
+    if (!network)
+      return [
+        this.#heading("Snake River"),
+        this.#paragraph(
+          `The Snake River layer is off or unavailable${this.#snakeRiverError ? `: ${this.#snakeRiverError}` : "."}`,
+        ),
+      ];
+    const label =
+      network.truth_state === "observed"
+        ? "USGS observed"
+        : "SYNTHETIC · hand-edited values";
+    const rows = network.gauges.map((gauge) => {
+      const flow = gaugeFlow(gauge, year);
+      return `${gauge.name} (USGS ${gauge.site_no}): ${
+        flow.forYear
+          ? `${Math.round(flow.cfs).toLocaleString()} cfs in ${year}`
+          : `no record for ${year}; period mean ${Math.round(flow.cfs).toLocaleString()} cfs`
+      }`;
+    });
+    return [
+      this.#heading(`Snake River · ${label}`),
+      this.#paragraph(
+        `${network.rivers.map((river) => river.name).join(", ")} are drawn from USGS NLDI / NHDPlusV2 main-path flowlines, simplified for display; ribbon width is not to scale. Bars at ${network.gauges.length} USGS stream gauges show calendar-year mean discharge for the timeline year and turn grey where no record exists for that year. These are regulated flows as measured. No river routing, reservoir operation or water-rights accounting is simulated, and nothing here is a forecast.`,
+      ),
+      ...rows.map((row) => this.#paragraph(row)),
+    ];
+  }
 
   constructor(
     store: SimulationStore,
@@ -122,6 +171,8 @@ export class HudController {
     espamHeadLoadError: string | null,
     energyScreening: EnergyScreeningModel,
     actions: HudActions,
+    statewideMaster: StatewideMasterData | null = null,
+    statewideError: string | null = null,
   ) {
     this.#store = store;
     this.#grid = grid;
@@ -145,6 +196,8 @@ export class HudController {
     this.#espamHeadLoadError = espamHeadLoadError;
     this.#energyScreening = energyScreening;
     this.#actions = actions;
+    this.#statewideMaster = statewideMaster;
+    this.#statewideError = statewideError;
   }
 
   connect(): void {
@@ -313,6 +366,24 @@ export class HudController {
         { value: "11,236", label: "ESPAM active cells" },
         { value: String(selectedEspamSlice.year), label: "ESPAM head slice" },
       ];
+    if (scene === "water" && this.#snakeRiver) {
+      const gauge =
+        this.#snakeRiver.gauges.find(
+          (entry) => entry.site_no === this.#snakeHeadlineSite,
+        ) ?? this.#snakeRiver.gauges[0];
+      if (gauge) {
+        const flow = gaugeFlow(gauge, year);
+        metrics = [
+          ...metrics,
+          {
+            value: `${Math.round(flow.cfs).toLocaleString()} cfs`,
+            label: flow.forYear
+              ? `${gauge.name.toLowerCase()} · ${year} mean`
+              : `${gauge.name.toLowerCase()} · period mean (no ${year} record)`,
+          },
+        ];
+      }
+    }
     if (scene === "energy" && this.#regionalDams)
       metrics = [
         ...metrics,
@@ -548,7 +619,17 @@ export class HudController {
     const closed = state.drawer === "closed";
     this.#drawer.hidden = closed;
     this.#drawer.setAttribute("aria-hidden", String(closed));
-    if (closed) return;
+    if (closed) {
+      this.#drawer.classList.remove("drawer--wide");
+      return;
+    }
+    if (state.drawer !== "statewide") {
+      this.#drawer.classList.remove("drawer--wide");
+    }
+    if (state.drawer === "statewide") {
+      this.#renderStatewideDrawer();
+      return;
+    }
     if (state.drawer === "ask") {
       this.#drawerEyebrow.textContent = "ASK · OFFLINE BOUNDARY";
       this.#drawerTitle.textContent = "The local guide is not connected yet";
@@ -607,6 +688,7 @@ export class HudController {
           ? `${this.#regionalDams.manifest.dam_count.toLocaleString()} current USACE NID records are loaded across the full 119°W–111°W, 42°N–46°N scene. An official NLDI/NHDPlusV2 directed graph resolves ${this.#regionalDams.manifest.connected_dam_count.toLocaleString()} dams upstream of ${this.#regionalDams.manifest.target_outlet.name}; ${this.#regionalDams.manifest.outside_dam_count.toLocaleString()} are outside that receiving system and ${this.#regionalDams.manifest.unresolved_dam_count.toLocaleString()} remain unresolved. Of ${this.#regionalDams.manifest.hydroelectric_purpose_count.toLocaleString()} hydroelectric-purpose dams, ${this.#regionalDams.manifest.connected_hydroelectric_purpose_count.toLocaleString()} have a verified hydrologic path. This does not prove Treasure Valley water delivery or electrical interconnection.`
           : `The USACE dam layer is unavailable${this.#damLoadError ? `: ${this.#damLoadError}` : "."}`,
       ),
+      ...this.#snakeRiverEvidence(state.year),
       this.#heading("EIA hydropower inventory"),
       this.#paragraph(
         this.#eiaHydropower
@@ -630,6 +712,19 @@ export class HudController {
       this.#heading("Release boundary"),
       this.#paragraph(
         "RAVEN values, climate futures, and protected archives remain blocked until their own input, authority, reproducibility, and acceptance receipts exist.",
+      ),
+    );
+  }
+
+  #renderStatewideDrawer(): void {
+    this.#drawer.classList.remove("drawer--wide");
+    this.#drawerEyebrow.textContent = "PUBLIC PREVIEW";
+    this.#drawerTitle.textContent = "Statewide tables unavailable";
+    this.#drawerContent.replaceChildren(
+      this.#paragraph(
+        this.#statewideMaster || this.#statewideError
+          ? "Statewide master tables are not cleared for this public preview."
+          : "Statewide master tables are not part of this public preview.",
       ),
     );
   }

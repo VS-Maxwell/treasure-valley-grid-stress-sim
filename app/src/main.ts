@@ -12,6 +12,7 @@ import { loadMeasuredGroundwaterSites } from "./data/loadMeasuredGroundwaterSite
 import { loadOfflinePack } from "./data/loadOfflinePack";
 import { loadRegionalTerrain } from "./data/loadRegionalTerrain";
 import { loadRegionalDams } from "./data/loadRegionalDams";
+import { loadSnakeRiver } from "./data/loadSnakeRiver";
 import { loadTvgwfmBottoms } from "./data/loadTvgwfmBottoms";
 import { loadTvgwfmGrid } from "./data/loadTvgwfmGrid";
 import { loadTvgwfmHeads } from "./data/loadTvgwfmHeads";
@@ -23,6 +24,9 @@ import type {
   RendererMetrics,
 } from "./render/RendererAdapter";
 import { SimulationStore } from "./simulation/SimulationStore";
+import { applySceneTextOverrides } from "./simulation/sceneContent";
+import { INITIAL_STATE, truthStateForView } from "./contracts";
+import { loadModelSettings } from "./settings";
 import { probeEsriGateway } from "./services/esriGateway";
 import { HudController } from "./ui/HudController";
 
@@ -58,6 +62,9 @@ async function boot(): Promise<void> {
     hydropowerLoad,
     regionalEnergyLoad,
     energyScreening,
+    statewideLoad,
+    settingsLoad,
+    snakeRiverLoad,
   ] = await Promise.all([
     loadGridCore(),
     loadTvgwfmGrid(),
@@ -126,7 +133,29 @@ async function boot(): Promise<void> {
             : "Unknown EIA regional energy load error",
       })),
     loadEnergyScreening(),
+    // The statewide master pack is unreviewed and stays out of every build:
+    // importing its loader would make Vite emit the JSON into dist/assets.
+    Promise.resolve({ statewide: null, error: null }),
+    loadModelSettings(),
+    loadSnakeRiver()
+      .then((network) => ({ network, error: null }))
+      .catch((error: unknown) => ({
+        network: null,
+        error:
+          error instanceof Error
+            ? error.message
+            : "Unknown Snake River load error",
+      })),
   ]);
+  const settings = settingsLoad.settings;
+  if (settingsLoad.error)
+    console.warn(
+      "config/model-settings.json unavailable; using built-in defaults:",
+      settingsLoad.error,
+    );
+  if (snakeRiverLoad.error)
+    console.error("USGS Snake River pack unavailable", snakeRiverLoad.error);
+  applySceneTextOverrides(settings.sceneText);
   if (terrainLoad.error)
     console.error("USGS regional terrain unavailable", terrainLoad.error);
   if (damLoad.error)
@@ -150,14 +179,23 @@ async function boot(): Promise<void> {
     grid.subs.features.length,
   );
 
-  const store = new SimulationStore();
+  const store = new SimulationStore({
+    ...INITIAL_STATE,
+    scene: settings.start.scene,
+    year: settings.start.year,
+    energyScenario: settings.start.energyScenario,
+    truthState: truthStateForView(settings.start.scene, settings.start.year),
+  });
   let renderer: RendererAdapter | null = null;
   let timelineTimer: number | null = null;
 
   const syncTimeline = (playing: boolean): void => {
     if (timelineTimer !== null) window.clearInterval(timelineTimer);
     timelineTimer = playing
-      ? window.setInterval(() => store.tick(25), 300)
+      ? window.setInterval(
+          () => store.tick(settings.timeline.playStepYears),
+          settings.timeline.playIntervalMs,
+        )
       : null;
   };
 
@@ -171,6 +209,7 @@ async function boot(): Promise<void> {
     stress: (): void => store.stress(),
     inspect: (): void => store.openDrawer("evidence"),
     ask: (): void => store.openDrawer("ask"),
+    statewide: (): void => store.openDrawer("statewide"),
   };
 
   const hud = new HudController(
@@ -196,6 +235,13 @@ async function boot(): Promise<void> {
     espamHeadLoad.error,
     energyScreening,
     actions,
+    statewideLoad.statewide,
+    statewideLoad.error,
+  );
+  hud.setSnakeRiver(
+    settings.snakeRiver.enabled ? snakeRiverLoad.network : null,
+    snakeRiverLoad.error,
+    settings.snakeRiver.headlineGaugeSiteNo,
   );
   hud.connect();
 
@@ -277,6 +323,8 @@ async function boot(): Promise<void> {
       );
       renderer = three;
       diagnostics.setRenderer(three.kind);
+      three.applySettings(settings);
+      three.setSnakeRiver(snakeRiverLoad.network);
       three.mount();
       three.applyState(store.state);
       three.start();
