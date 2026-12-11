@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-12-11T16:59:00Z",
+  "engine": "Unreal Engine 5.8.2",
+  "world": "/Game/SnakeBasin/SnakeRiverBasin",
+  "driver": "Mesa llvmpipe LLVM 22.1.3, Vulkan 1.4.348",
+  "render_size_requested": [1280, 720],
+  "isolated_commandlet_map_check": {"errors": 0, "warnings": 0},
+  "offscreen_rhi_initialized": true,
+  "capture_actor_spawned": true,
+  "gpu_offload": false,
+  "pair_exported": false,
+  "pixel_comparison_status": "No PNG exported before the workstation memory reserve stopped the isolated render during shader compilation.",
+  "cleanup": "Verified the isolated commandlet and its three shader workers exited; the interactive editor remained running.",
+  "system_memory_available_kib_after_cleanup": 20276404
+}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weiser · Snake River corridor in 3D</title><style>
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#172a28;font-size:15px}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#c5d2c8}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;outline-offset:-4px}
+header,footer,.views,.nav,.status{position:fixed}
+header,.views,.nav,.status{background:rgba(253,251,242,.96);border:1px solid #52675644;box-shadow:0 3px 14px #172a2820}
+header{top:22px;left:24px;border-radius:7px;padding:14px 20px 15px;pointer-events:none}
+h1{font:500 clamp(23px,2.4vw,36px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:3px 0 0}
+header a{display:block;color:#45625a;text-decoration:none;font-size:12px;pointer-events:auto;margin-bottom:5px}header a:hover{text-decoration:underline}header small{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:#46625b}
+.views{top:22px;right:24px;display:flex;gap:2px;border-radius:6px;padding:4px}
+button{font-family:inherit;font-weight:600;font-size:13px;border:0;color:#25453e;background:transparent;padding:11px 13px;border-radius:4px;cursor:pointer}
+button:hover{background:#dae2d4}button[aria-pressed=true]{background:#2d5047;color:white}
+button:focus-visible{outline:2px solid #ebae40;outline-offset:2px}
+.nav{left:24px;bottom:40px;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;border-radius:6px;font-size:13px}
+footer a{color:inherit}footer{bottom:0;width:100%;padding:7px 18px;display:flex;justify-content:space-between;gap:8px;background:#182b28e8;color:#fffef1;font-size:11px;letter-spacing:.02em}
+.status{left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 17px;border-radius:5px}
+[hidden]{display:none}
+@media(max-width:700px){header{top:10px;left:11px;padding:9px 13px}.views{top:90px;left:11px;right:auto}.nav{left:11px;bottom:53px;gap:3px}.nav{max-width:calc(100% - 22px);flex-wrap:wrap}.nav button{padding:8px}.nav span{font-size:11px}.views button{padding:8px}footer{font-size:10px}}
+</style>
+<canvas id="scene" tabindex="0" aria-label="Interactive 3D terrain and aerial imagery of the Snake River near Weiser"></canvas>
+<header><a href="../index.html">← Basin overview</a><small>Weiser, Idaho</small><h1>Snake River corridor</h1></header>
+<div class="views" aria-label="Camera views"><button data-view="river" aria-pressed="true">River view</button><button data-view="low" aria-pressed="false">Low pass</button><button data-view="plan" aria-pressed="false">Overhead</button></div>
+<div class="nav"><button id="trees" aria-pressed="true">Modeled canopy</button><button id="water" aria-pressed="true">Water mask</button><button id="mode" aria-pressed="false">Fly mode</button><span id="help">Drag to orbit · Scroll to zoom</span></div>
+<footer><span>USDA NAIP 2021–22 · USGS 3DEP · Adapted ESA WorldCover 2021 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</span><span>3 × 3 km · True vertical scale</span></footer>
+<div class="status" role="status">Loading 3D terrain…</div>
+<script id="mesh" type="application/octet-stream" data-sha256="__GLB_HASH__">__GLB_DATA__</script>
+<script id="canopy" type="application/octet-stream" data-sha256="__CANOPY_HASH__">__CANOPY_DATA__</script>
+<script id="waterMesh" type="application/octet-stream" data-sha256="__WATER_HASH__">__WATER_DATA__</script>
+<script>__VIEWER_CODE__</script></html>

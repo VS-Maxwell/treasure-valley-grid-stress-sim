@@ -1,0 +1,93 @@
+{
+  "provider": "USDA National Agriculture Imagery Program via USGS The National Map",
+  "source_service": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+  "data_rights": "USGS service identifies NAIP source orthoimagery as public domain",
+  "source_api": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-1812143.4365588287%2C2191066.095100431%2C-1101664.1308898702%2C2923825.6599817276&bboxSR=5070&imageSR=5070&adjustAspectRatio=false&size=3072%2C3072&bandIds=0%2C1%2C2&format=tiff&f=image&interpolation=RSP_BilinearInterpolation&compression=LZ77",
+  "source_sha256": "2cdf6ea68fb1707edef94ceed22170a966012cc4e2ca092d7e278f1bafb2d8ca",
+  "catalog_query": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query",
+  "catalog_geometry": "WBD dissolved polygon in EPSG:4326",
+  "catalog_query_body_sha256": "741def02833b78aa9e1812e804e6146001a87e6f823e213d1aa7d8d472bde609",
+  "catalog_sha256": "c5d6c75b877672d78389e80167e968e40f15ce317da375604aa1258c4184fd72",
+  "catalog_state_years": [
+    {
+      "State": "ID",
+      "Year": 2021,
+      "count_items": 5775
+    },
+    {
+      "State": "MT",
+      "Year": 2021,
+      "count_items": 235
+    },
+    {
+      "State": "NV",
+      "Year": 2022,
+      "count_items": 451
+    },
+    {
+      "State": "OR",
+      "Year": 2022,
+      "count_items": 1545
+    },
+    {
+      "State": "UT",
+      "Year": 2021,
+      "count_items": 61
+    },
+    {
+      "State": "WA",
+      "Year": 2017,
+      "count_items": 539
+    },
+    {
+      "State": "WY",
+      "Year": 2022,
+      "count_items": 447
+    }
+  ],
+  "time_support": "Acquisition years summarize source tile footprints intersecting the basin. Overview pixels are resampled mosaics with variable acquisition dates.",
+  "crs": "EPSG:5070",
+  "size": [
+    3072,
+    3072
+  ],
+  "bounds_m": [
+    -1812143.4365588287,
+    2191066.095100431,
+    -1101664.1308898702,
+    2923825.6599817276
+  ],
+  "pixel_size_m": [
+    231.27581564744742,
+    238.5285041931305
+  ],
+  "huc_coverage": {
+    "1704": {
+      "mask_pixels": 1684139,
+      "non_fill_rgb": 1684139,
+      "black_or_white_fill_candidates": 0
+    },
+    "1705": {
+      "mask_pixels": 1736522,
+      "non_fill_rgb": 1736522,
+      "black_or_white_fill_candidates": 0
+    },
+    "1706": {
+      "mask_pixels": 1645287,
+      "non_fill_rgb": 1645286,
+      "black_or_white_fill_candidates": 1
+    }
+  },
+  "dissolved_mask_pixels": 5065965,
+  "dissolved_black_or_white_fill_candidates": 1,
+  "color_support": "undated true-color overview; pure-black or pure-white candidates masked from GeoTIFF; no cloud classifier; exterior collar only in GLB texture to prevent dark edge fringes",
+  "geometry": "Original basin terrain triangle positions, indices and normals. Uniform 1:1000 scale; map UVs calculated directly from projected coordinates.",
+  "terrain_sha256": "65c58e6083a1528426f74ce61e086ec12f06b174fd92e8340253ef6f5a543f7e",
+  "wbd_sha256": "d9a0efc74ef349d4b1a03b26154bb61f94b75d2fc8a1df056f80c37222d5410a",
+  "vertices": 17426,
+  "native_vertex_colors_preserved": true,
+  "outputs_sha256": {
+    "SnakeBasinAerial.glb": "3fc065ad7494d2a15d395156299da62880b07a262819ff7a249362dbd9b302a8",
+    "SnakeBasinNAIP.tif": "76ebac823e2d533aee0781c4d9329b9aa22136a62239898572909c357fc7a4b1"
+  }
+}

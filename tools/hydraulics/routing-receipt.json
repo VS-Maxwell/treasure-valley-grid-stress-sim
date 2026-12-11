@@ -1,0 +1,19 @@
+{
+  "source_url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?f=json&monitoring_location_id=USGS-13269000&parameter_code=00060&statistic_id=00003&time=2024-06-01/2024-06-07&limit=100",
+  "station": "Snake River at Weiser, Idaho",
+  "input_sha256": "6c38daa76859f0e8fa03e6478dd3ffe823f3f51c209d9098c7519b71b97c1cdd",
+  "source_response_timestamp": "2026-12-11T16:42:25.174393Z",
+  "approved_daily_means": 7,
+  "input_units": "ft^3/s",
+  "conversion_m3_per_ft3": 0.028316846592000004,
+  "truth_state": "illustrative uncalibrated modeled outflow downstream of observed inflow",
+  "storage_coefficient_h": 18.0,
+  "initial_storage_m3": 31744317.703495685,
+  "total_inflow_m3": 314140300.04846597,
+  "total_outflow_m3": 310681115.5571203,
+  "storage_change_m3": 3459184.491345633,
+  "continuity_residual_m3": 1.1175870895385742e-08,
+  "max_abs_daily_residual_m3": 5.9371814131736755e-09,
+  "peak_observed_inflow_m3_s": 572.0003011584001,
+  "peak_modeled_daily_mean_outflow_m3_s": 553.8224054179478
+}

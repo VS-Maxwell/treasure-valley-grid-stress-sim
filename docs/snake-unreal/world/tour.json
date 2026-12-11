@@ -1,0 +1,182 @@
+{
+  "evaluated_frames": [
+    {
+      "frame": 0,
+      "shot": "Snake basin overview",
+      "evaluated_location_cm": [
+        0.0,
+        37000.0,
+        155130.0
+      ],
+      "focal_length_mm": 26.0
+    },
+    {
+      "frame": 191,
+      "shot": "Snake basin overview",
+      "evaluated_location_cm": [
+        0.0,
+        26000.0,
+        117130.0
+      ],
+      "focal_length_mm": 26.0
+    },
+    {
+      "frame": 192,
+      "shot": "Weiser gauge corridor",
+      "evaluated_location_cm": [
+        -23120.5625,
+        4107.9638671875,
+        8760.0
+      ],
+      "focal_length_mm": 26.0
+    },
+    {
+      "frame": 359,
+      "shot": "Weiser gauge corridor",
+      "evaluated_location_cm": [
+        -21670.5625,
+        2607.9638671875,
+        5360.0
+      ],
+      "focal_length_mm": 26.0
+    },
+    {
+      "frame": 360,
+      "shot": "Lower Snake at the Columbia",
+      "evaluated_location_cm": [
+        -27121.767578125,
+        -20213.755859375,
+        8312.0
+      ],
+      "focal_length_mm": 26.0
+    },
+    {
+      "frame": 551,
+      "shot": "Lower Snake at the Columbia",
+      "evaluated_location_cm": [
+        -28921.767578125,
+        -22013.755859375,
+        4912.0
+      ],
+      "focal_length_mm": 26.0
+    }
+  ],
+  "sequence": "/Game/SnakeBasin/Sequences/SnakeRiverTour",
+  "map": "/Game/SnakeBasin/SnakeRiverBasin",
+  "fps": 24,
+  "duration_seconds": 23,
+  "reopened_verified": true,
+  "shots": [
+    {
+      "name": "Snake basin overview",
+      "start": 0,
+      "end": 192,
+      "focus_lon_lat": null,
+      "focus_local_cm": [
+        0,
+        0,
+        130
+      ],
+      "keys": [
+        [
+          0,
+          [
+            0,
+            37000,
+            155130,
+            -6.781202384477501e-07,
+            -76.57419075028531,
+            -90.0
+          ]
+        ],
+        [
+          191,
+          [
+            0,
+            26000,
+            117130,
+            -6.80571270765381e-07,
+            -77.47119229084849,
+            -90.0
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Weiser gauge corridor",
+      "start": 192,
+      "end": 360,
+      "focus_lon_lat": [
+        -116.980833333333,
+        44.2455555555556
+      ],
+      "focus_local_cm": [
+        -20020.56194238006,
+        1207.9637508449146,
+        60
+      ],
+      "keys": [
+        [
+          192,
+          [
+            -23120.56194238006,
+            4107.963750844914,
+            8760,
+            -2.9999179726345566e-07,
+            -63.99083125450401,
+            -43.090847567003614
+          ]
+        ],
+        [
+          359,
+          [
+            -21670.56194238006,
+            2607.9637508449146,
+            5360,
+            -2.891186544322094e-07,
+            -67.79056141880189,
+            -40.3141001604973
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Lower Snake at the Columbia",
+      "start": 360,
+      "end": 552,
+      "focus_lon_lat": [
+        -119.03069,
+        46.188429
+      ],
+      "focus_local_cm": [
+        -30721.768312207052,
+        -23513.75632134406,
+        12
+      ],
+      "keys": [
+        [
+          360,
+          [
+            -27121.768312207052,
+            -20213.75632134406,
+            8312,
+            -9.179357646183186e-07,
+            -59.527823125868764,
+            -137.48955292199918
+          ]
+        ],
+        [
+          551,
+          [
+            -28921.768312207052,
+            -22013.75632134406,
+            4912,
+            -9.7974686785338e-07,
+            -64.44387343439396,
+            -140.19442890773482
+          ]
+        ]
+      ]
+    }
+  ]
+}

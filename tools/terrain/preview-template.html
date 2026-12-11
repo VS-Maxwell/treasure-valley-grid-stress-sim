@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snake River basin • Terrain and water</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#f5f1e7;color:#273b36;font-family:"Helvetica Neue",Arial,sans-serif}main{max-width:1500px;margin:auto;padding:32px 3.2vw 20px}header{display:flex;align-items:end;justify-content:space-between;gap:26px;border-bottom:1px solid #aaa996;padding-bottom:18px}h1{font:normal clamp(34px,4vw,66px)/1 Georgia,serif;letter-spacing:-1.8px;margin:0}header p{margin:8px 0 0;color:#506052;font-size:15px}header small{font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:#52675a}section{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:23px;margin-top:21px}.frame{position:relative;background:#e7e7d7;overflow:hidden;border:1px solid #b1b2a1;border-radius:3px}.frame canvas{width:100%;height:clamp(430px,69vh,850px);display:block;touch-action:none;cursor:grab}.frame canvas:active{cursor:grabbing}.zoom{position:absolute;top:12px;left:12px;display:flex;gap:3px}.zoom button{border:1px solid #a7a998;background:#fbf9ef;color:#233b33;min-width:33px;height:32px;border-radius:3px;font-weight:bold;cursor:pointer}.north{position:absolute;top:15px;right:16px;font:700 12px sans-serif;color:#2d493c;background:#fbf9efd9;padding:6px 8px}.scale{position:absolute;bottom:14px;left:13px;background:#fbf9efdb;font-size:12px;padding:5px 8px}.sidebar h2{font:normal 25px Georgia,serif;margin:0 0 12px}.sidebar p,.sidebar li{font-size:13px;line-height:1.5}.sidebar fieldset{margin:0;padding:0;border:0}.sidebar label{display:flex;align-items:center;gap:8px;min-height:35px;border-bottom:1px solid #d6d5c6;font-size:14px;cursor:pointer}.sidebar input{accent-color:#2f6660}.sw{width:14px;height:3px;display:inline-block}.point{width:8px;height:8px;border-radius:50%;margin:0 3px}.detail{padding-top:18px;margin-top:15px;border-top:1px solid #b4b4a1}.detail h3{margin:0;font:normal 20px Georgia,serif}.detail p{margin:7px 0;color:#48584e}.elev{height:8px;background:linear-gradient(90deg,#bcc8a7,#d5be8b,#ac966d,#cecab4,#f0ecde);margin:13px 0 4px}.range{display:flex;justify-content:space-between;font-size:11px}.foot{display:flex;justify-content:space-between;gap:1em;margin-top:12px;font-size:12px;color:#576659}#readout{min-height:37px}.foot a{color:inherit}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #995622}@media(max-width:780px){main{padding:14px}section{grid-template-columns:1fr}.frame canvas{height:60vh}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px}.detail{margin-top:0}.foot{display:block}.foot span{display:block}header small{display:none}}
+</style>
+<main><header><div><h1>Snake River basin</h1><p>Terrain, mainstem and regional water infrastructure</p></div><small>Snake River &nbsp;/&nbsp; Treasure Valley</small></header>
+<section><div class="frame"><canvas tabindex="0" aria-label="Interactive map. Use the arrow keys to pan and plus or minus to zoom."></canvas><div class="zoom"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="fit">Fit basin</button></div><div id="esri-credit" hidden style="position:absolute;right:0;bottom:0;max-width:72%;background:#fffcf0eb;color:#263d31;padding:3px 7px;font-size:11px">Powered by Esri · Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community</div><div class="north">↑ N</div><div class="scale" id="scale"></div></div>
+<aside class="sidebar"><div><h2>Map layers</h2><p><a href="ecosystem/index.html" style="color:#285343;font-weight:650">Explore Weiser in 3D →</a></p><fieldset id="layers" aria-label="Visible layers"></fieldset><p id="esri-status" aria-live="polite"></p><div class="elev"></div><div class="range"><span>104 m</span><span>3,745 m</span></div></div><div class="detail"><h3>Inspect the map</h3><p id="readout" aria-live="polite">Select the terrain or a plant to see its location and elevation.</p><p>Drag to pan. Scroll or use + and − to zoom.</p></div><div class="detail"><h3>Coverage</h3><p>The USGS 3DEP base spans the Upper, Middle and Lower Snake. Original samples are 0.01° apart, about 0.8–1.1 km.</p><p>Plant and dam inventories cover the earlier Snake River Plain study rectangle. Toggle its footprint to see their survey extent.</p></div></aside></section>
+<div class="foot"><span>Sources: USGS 3DEP · USGS WBD · NHDPlus · EIA-860 · USACE NID</span><span>Offline terrain preview · Elevations in meters</span></div></main>
+<script>
+const D=/* MAP_DATA */;
+const c=document.querySelector("canvas"),ctx=c.getContext("2d"),b=D.reg.bounds_degrees;
+const [W,H]=D.reg.output_vertices_xy, lonFactor=Math.cos(44*Math.PI/180);
+const dx=(b.east-b.west)/(W-1),dy=(b.north-b.south)/(H-1);
+const bytes=Uint8Array.from(atob(D.height),ch=>ch.charCodeAt(0)), raw=new DataView(bytes.buffer);
+const elevations=new Float32Array(W*H);for(let i=0;i<elevations.length;i++)elevations[i]=(raw.getUint16(i*2,true)-32768)*.25+3000;
+const relief=document.createElement("canvas");relief.width=W;relief.height=H;
+const rc=relief.getContext("2d"),img=rc.createImageData(W,H);
+const stops=[[100,183,197,164],[850,202,201,159],[1500,214,190,146],[2300,180,157,119],[3100,208,202,182],[3750,237,234,220]];
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ let i=y*W+x,v=elevations[i],a=0;while(a<stops.length-2&&stops[a+1][0]<v)a++;
+ let s=stops[a],t=stops[a+1],f=Math.max(0,Math.min(1,(v-s[0])/(t[0]-s[0])));
+ let gx=(elevations[y*W+Math.min(W-1,x+1)]-elevations[y*W+Math.max(0,x-1)])/(dx*lonFactor*111195*2);
+ let gy=(elevations[Math.min(H-1,y+1)*W+x]-elevations[Math.max(0,y-1)*W+x])/(dy*111195*2);
+ let shade=Math.max(.61,Math.min(1.26,1+1.15*(gx+gy)));
+ for(let k=0;k<3;k++)img.data[4*i+k]=(s[k+1]*(1-f)+t[k+1]*f)*shade;
+ img.data[4*i+3]=255;
+}rc.putImageData(img,0,0);
+const config=[
+ ["relief","Terrain relief","#a9986e",true],["esri","Live Esri imagery · Snake Plain","#4d6147",false],["regions","Watershed boundaries","#66684a",true],["river","Snake River mainstem","#285d72",true],
+ ["plants","Hydropower plants · "+D.plants.length,"#a64b2a",true],["dams","Dam records · "+D.dams.length,"#73475c",false],["old","Snake Plain v4 extent","#7d6649",false]];
+let show={},zoom=1,cx=(b.east+b.west)/2,cy=(b.north+b.south)/2,scale=1,selected=null;
+for(let [id,name,color,checked] of config){show[id]=checked;let l=document.createElement("label"),inp=document.createElement("input"),sw=document.createElement("i");inp.type="checkbox";inp.checked=checked;inp.id=id;inp.onchange=()=>{show[id]=inp.checked;if(id==="esri")toggleImagery(inp);draw()};sw.className="sw"+(["plants","dams"].includes(id)?" point":"");sw.style.background=color;l.append(inp,sw,document.createTextNode(name));document.querySelector("#layers").append(l)}
+let esriBitmap=null,esriRequest=null;
+async function toggleImagery(input) {
+ const status=document.querySelector("#esri-status"),credit=document.querySelector("#esri-credit");
+ if(esriRequest)esriRequest.abort();
+ if(esriBitmap)esriBitmap.close();
+ esriRequest=null;esriBitmap=null;credit.hidden=true;status.textContent="";
+ if(!input.checked)return;
+ if(!["http://127.0.0.1:8001","http://localhost:8001","http://127.0.0.1:5173","http://localhost:5173"].includes(location.origin)){
+   status.textContent="For live imagery, serve this preview on localhost:5173 and start the Esri imagery gateway.";
+   input.checked=show.esri=false;return;
+ }
+ const request=new AbortController();esriRequest=request;
+ const timer=setTimeout(()=>request.abort(),35000);
+ status.textContent="Loading regional Esri imagery…";
+ try {
+   const response=await fetch("http://127.0.0.1:8767/v1/imagery/treasure-valley.jpg",
+       {signal:request.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+   if(!response.ok)throw Error("Imagery request failed");
+   const image=await createImageBitmap(await response.blob());
+   if(esriRequest!==request){image.close();return}
+   if(image.width!==1600||image.height!==800){image.close();throw Error("Unexpected image extent")}
+   esriBitmap=image;credit.hidden=false;status.textContent="Live imagery covers 119°W–111°W, 42°N–46°N.";
+ } catch(error) {
+   if(esriRequest===request){input.checked=show.esri=false;status.textContent="Live imagery unavailable. Check the loopback imagery gateway and try again."}
+ } finally {clearTimeout(timer);if(esriRequest===request)esriRequest=null;draw()}
+}
+const proj=(lon,lat)=>[(lon-cx)*lonFactor*scale+c.clientWidth/2,(cy-lat)*scale+c.clientHeight/2];
+const invert=(x,y)=>[(x-c.clientWidth/2)/scale/lonFactor+cx,cy-(y-c.clientHeight/2)/scale];
+function path(coords){const p=new Path2D();for(let i=0;i<coords.length;i++){const v=proj(...coords[i]);if(i)p.lineTo(...v);else p.moveTo(...v)}return p}
+function paths(geom){if(geom.type==="MultiPolygon")return geom.coordinates.flat();if(geom.type==="Polygon"||geom.type==="MultiLineString")return geom.coordinates;return [geom.coordinates]}
+function draw(){
+ const wid=c.clientWidth,high=c.clientHeight,dpr=window.devicePixelRatio||1;if(c.width!==Math.round(wid*dpr)||c.height!==Math.round(high*dpr)){c.width=Math.round(wid*dpr);c.height=Math.round(high*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#e6e6d9";ctx.fillRect(0,0,wid,high);scale=zoom*Math.min((wid-28)/((b.east-b.west)*lonFactor),(high-26)/(b.north-b.south));
+ const nw=proj(b.west-dx/2,b.north+dy/2),se=proj(b.east+dx/2,b.south-dy/2);
+ if(show.relief)ctx.drawImage(relief,...nw,se[0]-nw[0],se[1]-nw[1]);
+ if(show.esri&&esriBitmap){
+   const upper=proj(-119,46),lower=proj(-111,42);
+   ctx.drawImage(esriBitmap,...upper,lower[0]-upper[0],lower[1]-upper[1]);
+ }
+ if(show.regions){ctx.strokeStyle="#535b48";ctx.lineWidth=1.25;for(const geom of D.regions)for(const seg of paths(geom))ctx.stroke(path(seg))}
+ if(show.river){ctx.strokeStyle="#225c75";ctx.lineWidth=2;for(const geom of D.river)for(const seg of paths(geom))ctx.stroke(path(seg))}
+ if(show.old){ctx.strokeStyle="#7d5e36";ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.stroke(path([[-119,42],[-111,42],[-111,46],[-119,46],[-119,42]]));ctx.setLineDash([])}
+ for(const [key,col] of [["dams","#73475c"],["plants","#a64b2a"]])if(show[key]){ctx.fillStyle=col;ctx.strokeStyle="#fff7e5";ctx.lineWidth=.65;for(const p of D[key]){const xy=proj(...p);ctx.beginPath();ctx.arc(...xy,key==="plants"?3.1:2.1,0,Math.PI*2);ctx.fill();ctx.stroke()}}
+ if(show.regions){ctx.font="italic 15px Georgia";ctx.textAlign="center";ctx.strokeStyle="rgba(249,247,228,.9)";ctx.lineWidth=3;ctx.fillStyle="#344a40";for(const [s,lon,lat] of [["Lower Snake",-115.75,46.45],["Middle Snake",-116.5,43.45],["Upper Snake",-112.9,43.8]]){let v=proj(lon,lat);ctx.strokeText(s,...v);ctx.fillText(s,...v)}}
+ if(selected){const p=proj(...selected);ctx.beginPath();ctx.strokeStyle="#112d37";ctx.lineWidth=2;ctx.arc(...p,7,0,7);ctx.stroke()}
+ let km=zoom>3?25:100;let box=document.querySelector("#scale");box.textContent=km+" km";box.style.borderBottom="3px solid #526154";box.style.width=(km/111.195*scale)+"px";
+}
+function doZoom(f,x=c.clientWidth/2,y=c.clientHeight/2){let before=invert(x,y);zoom=Math.max(.85,Math.min(12,zoom*f));draw();let after=invert(x,y);cx+=before[0]-after[0];cy+=before[1]-after[1];draw()}
+document.querySelector("#zoomIn").onclick=()=>doZoom(1.5);document.querySelector("#zoomOut").onclick=()=>doZoom(1/1.5);document.querySelector("#fit").onclick=()=>{zoom=1;cx=(b.east+b.west)/2;cy=(b.north+b.south)/2;draw()};
+c.onwheel=e=>{e.preventDefault();doZoom(e.deltaY<0?1.18:1/1.18,e.offsetX,e.offsetY)};
+let drag=null;c.onpointerdown=e=>{drag=[e.clientX,e.clientY,cx,cy];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;cx=drag[2]-(e.clientX-drag[0])/scale/lonFactor;cy=drag[3]+(e.clientY-drag[1])/scale;draw()};
+c.onpointerup=e=>{if(!drag)return;let click=Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4;drag=null;if(!click)return;
+ let px=e.offsetX,py=e.offsetY,[lon,lat]=invert(px,py),info="",dist=9;
+ for(let k of ["plants","dams"])if(show[k])for(const p of D[k]){let xy=proj(...p),d=Math.hypot(xy[0]-px,xy[1]-py);if(d<dist){dist=d;lon=p[0];lat=p[1];info=p[2]+" · "+(k==="plants"?p[3]+" MW":"NID "+p[3])+". "}}
+ let ix=Math.round((lon-b.west)/dx),iy=Math.round((b.north-lat)/dy),valid=ix>=0&&iy>=0&&ix<W&&iy<H;
+ selected=valid?[lon,lat]:null;document.querySelector("#readout").textContent=valid?info+lat.toFixed(3)+"°N, "+Math.abs(lon).toFixed(3)+"°W · "+Math.round(elevations[iy*W+ix]).toLocaleString()+" m (nearest landscape vertex).":"Outside the elevation raster.";draw()};
+c.onpointercancel=()=>drag=null;c.onkeydown=e=>{const del=.5/zoom;if(e.key==="+"||e.key==="=")doZoom(1.4);else if(e.key==="-")doZoom(1/1.4);else if(e.key==="ArrowLeft")cx-=del;else if(e.key==="ArrowRight")cx+=del;else if(e.key==="ArrowUp")cy+=del;else if(e.key==="ArrowDown")cy-=del;else return;e.preventDefault();draw()};
+new ResizeObserver(draw).observe(c);draw();
+</script></html>

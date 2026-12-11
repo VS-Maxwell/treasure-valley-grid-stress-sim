@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "gpu_total_mib": 16311,
+  "gpu_free_mib_at_initial_check": 943,
+  "gpu_reserve_gib_minimum": 4,
+  "profile_daemon": "forge-gpu-tune.service",
+  "daemon_state": "active/running",
+  "nvidia_settings_readback": {
+    "GPUGraphicsClockOffsetAllPerformanceLevels": 120,
+    "GPUMemoryTransferRateOffsetAllPerformanceLevels": 500
+  },
+  "project_tasks": "Headless Unreal editor asset work and CPU inference; existing classroom used Vulkan on the NVIDIA GPU",
+  "clock_changes_by_this_run": false
+}

@@ -1,0 +1,7 @@
+{
+  "source_glb_sha256": "1268add85943903b66ee4e992f8d0213c79fe01c6d450889e46d39a2592b7cda",
+  "source_triangles": 104554,
+  "actor": "Weiser canopy | WorldCover-conditioned reconstruction",
+  "mesh": "/Game/Ecosystems/Weiser/Canopy/Source/weiser-canopy/StaticMeshes/weiser-canopy.weiser-canopy",
+  "evidence": "Reconstructed crowns conditional on observed land-cover class; individual crowns are illustrative"
+}

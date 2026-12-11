@@ -1,0 +1,10 @@
+{
+  "map": "/Game/Ecosystems/Weiser/WeiserEcosystem",
+  "actor": "Weiser water | 2021 WorldCover permanent-water interior",
+  "mesh": "/Game/Ecosystems/Weiser/Water/Source/weiser-water/StaticMeshes/weiser-water.weiser-water",
+  "material": "/Game/Ecosystems/Weiser/Water/M_WeiserMappedWater.M_WeiserMappedWater",
+  "opacity": 0.1,
+  "collision": "disabled",
+  "source_sha256": "d9cc544a3180d9fbc29aafe60fccd1074badbf172f2bef65118d6028551b1839",
+  "reloaded": true
+}

@@ -1,0 +1,59 @@
+{
+  "glb_sha256": "2040e96ba98bed71a4a43179bbcc92792b00bd67178d04ab728dbbdc90699b61",
+  "embedded_naip_sha256": "12ad554be7c738bb6f7f85190ddfa48c36ca6196625bf53f3380da36b5b49bb4",
+  "source_vertices": 90601,
+  "source_triangles": 180000,
+  "map": "/Game/Ecosystems/Weiser/WeiserEcosystem.WeiserEcosystem:PersistentLevel",
+  "actors": {
+    "Weiser corridor | NAIP imagery on 3DEP relief": "StaticMeshActor",
+    "Weiser aerial": "CameraActor",
+    "Weiser low oblique": "CameraActor",
+    "Weiser afternoon sunlight": "DirectionalLight",
+    "Weiser sky atmosphere": "SkyAtmosphere",
+    "Weiser sky fill": "SkyLight",
+    "Weiser aerial player start": "PlayerStart",
+    "Weiser canopy | WorldCover-conditioned reconstruction": "StaticMeshActor",
+    "Weiser water | 2021 WorldCover permanent-water interior": "StaticMeshActor"
+  },
+  "mesh": "/Game/Ecosystems/Weiser/Source/weiser/StaticMeshes/weiser.weiser",
+  "mesh_extent_cm": [
+    300000.0,
+    300000.0,
+    4480.169921875
+  ],
+  "material": "/Game/Ecosystems/Weiser/M_Weiser_NAIP.M_Weiser_NAIP",
+  "texture": "/Game/Ecosystems/Weiser/Source/weiser/Textures/weiser_texture_0.weiser_texture_0",
+  "srgb": true,
+  "texture_size": [
+    2048,
+    2048
+  ],
+  "cameras": {
+    "Weiser aerial": {
+      "position_cm": [
+        -27000.0,
+        -141000.0,
+        101188.4462890625
+      ],
+      "rotation_pitch_yaw_roll": [
+        -30.71283501184069,
+        71.89623696549337,
+        2.8444629537331637e-07
+      ],
+      "field_of_view": 62.0
+    },
+    "Weiser low oblique": {
+      "position_cm": [
+        -48000.0,
+        -93000.0,
+        19288.4462890625
+      ],
+      "rotation_pitch_yaw_roll": [
+        -5.440204544248443,
+        62.904447506248225,
+        4.619758293553075e-08
+      ],
+      "field_of_view": 56.0
+    }
+  }
+}

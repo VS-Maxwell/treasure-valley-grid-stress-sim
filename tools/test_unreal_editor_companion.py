@@ -15,6 +15,7 @@ import subprocess
 from pathlib import Path
 
 CANDIDATE_PATHS = [
+    Path("/opt/UnrealEngine/5.8.2/Engine/Binaries/Linux/UnrealEditor"),
     Path("/run/media/madame-butterfly/Stargate/Linux_Unreal_Engine_5.8.2/Engine/Binaries/Linux/UnrealEditor"),
     Path("/home/madame-butterfly/Downloads/Linux_Unreal_Engine_5.8.2/Engine/Binaries/Linux/UnrealEditor"),
     Path("/home/palimpsest/Downloads/Linux_Unreal_Engine_5.8.2/Engine/Binaries/Linux/UnrealEditor"),
@@ -72,6 +73,17 @@ def check_unreal_binary() -> dict:
         ldd_error = "UnrealEditor is not executable"
 
     engine_dir = found_path.parents[2]
+    version = next(
+        (part.removeprefix("Linux_Unreal_Engine_") for part in found_path.parts
+         if part.startswith("Linux_Unreal_Engine_")), "unknown")
+    version_file = engine_dir / "Build/Build.version"
+    if version_file.is_file():
+        try:
+            fields = json.loads(version_file.read_text())
+            version = ".".join(str(int(fields[key])) for key in
+                               ("MajorVersion", "MinorVersion", "PatchVersion"))
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     usd_plugin = engine_dir / "Plugins/Importers/USDImporter"
     usd_plugin_present = usd_plugin.is_dir()
     status = (
@@ -85,10 +97,7 @@ def check_unreal_binary() -> dict:
         "executable": is_exec,
         "missing_libraries": missing_libs,
         "usd_importer_plugin_present": usd_plugin_present,
-        "engine_version": next(
-            (part.removeprefix("Linux_Unreal_Engine_") for part in found_path.parts if part.startswith("Linux_Unreal_Engine_")),
-            "unknown",
-        ),
+        "engine_version": version,
     }
     if ldd_error:
         result["ldd_error"] = ldd_error

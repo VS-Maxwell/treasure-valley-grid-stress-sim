@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-11T16:41:35.025217+00:00",
+  "basemap_style": {
+    "style": "arcgis/imagery",
+    "access": "project credential, server-side authorization header",
+    "host_role": "Madame-Butterfly",
+    "style_version": 8,
+    "layers": 231,
+    "sources": 2
+  },
+  "world_imagery": {
+    "access": "public fixed-bounds project adapter",
+    "extent_wgs84": [
+      -119,
+      42,
+      -111,
+      46
+    ],
+    "content_type": "image/jpeg",
+    "decoded_dimensions": [
+      1600,
+      800
+    ],
+    "published_service_credits": "Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community",
+    "bytes_retained": false
+  },
+  "scope": "Service-level check. Unreal viewport attribution and delivery require separate verification."
+}

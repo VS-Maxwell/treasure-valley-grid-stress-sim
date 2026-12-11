@@ -1,0 +1,45 @@
+{
+  "map": "/Game/SnakeBasin/SnakeRiverBasin.SnakeRiverBasin:PersistentLevel",
+  "actors": [
+    {
+      "label": "Basin daylight",
+      "class": "DirectionalLight"
+    },
+    {
+      "label": "Basin overview camera",
+      "class": "CameraActor"
+    },
+    {
+      "label": "Basin overview player start",
+      "class": "PlayerStart"
+    },
+    {
+      "label": "Snake River Basin | USGS elevation and WBD boundary",
+      "class": "StaticMeshActor"
+    },
+    {
+      "label": "Snake River mainstem | NHDPlus centerline",
+      "class": "StaticMeshActor"
+    }
+  ],
+  "actor_count": 5,
+  "mesh": "/Game/SnakeBasin/SnakeBasinTerrain/StaticMeshes/SnakeBasinTerrain.SnakeBasinTerrain",
+  "material": "/Game/SnakeBasin/M_Elevation.M_Elevation",
+  "bounds_cm": {
+    "min": [
+      -35297.48046875,
+      -36360.72265625,
+      13.842150688171387
+    ],
+    "max": [
+      35297.48046875,
+      36360.72265625,
+      323.5903015136719
+    ]
+  },
+  "mainstem_mesh": "/Game/SnakeBasin/Hydrography/SnakeMainstem/StaticMeshes/SnakeMainstem.SnakeMainstem",
+  "overview_camera": {
+    "player_index": 0,
+    "ortho_width_cm": 145000.0
+  }
+}

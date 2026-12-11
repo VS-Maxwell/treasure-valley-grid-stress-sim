@@ -1,0 +1,32 @@
+{
+  "tile": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W117_Map.tif",
+  "source": "ESA WorldCover 2021 v200",
+  "source_doi": "10.5281/zenodo.7254221",
+  "source_license": "CC BY 4.0",
+  "crop_sha256": "0ffb5926a49d5381c9615a7163af1c1d9d2406a4dff83ab679b761a2b9037931",
+  "dem_sha256": "1f9d500df0443b2f344993d16af141217937fc36f15010c32bd11f9d763563f6",
+  "utm_epsg": 32611,
+  "center": [
+    501680,
+    4899310
+  ],
+  "elevation_offset_m": 600,
+  "source_pixel_class_counts": {
+    "10": 18819,
+    "20": 4061,
+    "30": 12599,
+    "40": 24592,
+    "50": 22009,
+    "60": 1933,
+    "80": 5987
+  },
+  "placement": "Each center and all eight 10 m neighbors must be WorldCover tree cover (class 10).",
+  "number_of_illustrative_crowns": 857,
+  "vertices": 68560,
+  "triangles": 104554,
+  "seed": 13269000,
+  "open_water_2021_geojson_sha256": "dab5d5f4aee049c0b886fb3d3943c556442cda7b19762709dd1befb88f84819e",
+  "per_tree_observation": false,
+  "glb_sha256": "1268add85943903b66ee4e992f8d0213c79fe01c6d450889e46d39a2592b7cda",
+  "instances_sha256": "d0a2e4089b8c285cb38ec1f696eead0bc5b708b6804f7e98db53ce44dcce88ad"
+}

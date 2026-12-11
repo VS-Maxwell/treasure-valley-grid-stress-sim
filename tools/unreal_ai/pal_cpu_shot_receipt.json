@@ -1,0 +1,28 @@
+{
+  "measured_utc": "2026-12-11T16:40:26.627129+00:00",
+  "model_file": "SmolLM3-3B_IQ4_XS.gguf",
+  "device": "CPU",
+  "threads": 2,
+  "source": {
+    "sequence": "/Game/Sequences/ExistingCorridorShot",
+    "start": 0,
+    "end": 48
+  },
+  "edit": {
+    "sequence": "/Game/Sequences/ExistingCorridorShot",
+    "start": 0,
+    "end": 36
+  },
+  "display_rate": 24,
+  "startup_seconds": 2.244,
+  "request_seconds": 13.483,
+  "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 124,
+    "total_tokens": 160,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "status": "validated_proposal"
+}

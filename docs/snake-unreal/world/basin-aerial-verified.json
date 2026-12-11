@@ -1,0 +1,20 @@
+{
+  "map": "/Game/SnakeBasin/SnakeRiverBasinAerial",
+  "original_map": "/Game/SnakeBasin/SnakeRiverBasin",
+  "preserved_material": "/Game/SnakeBasin/M_Elevation.M_Elevation",
+  "imagery_material": "/Game/SnakeBasin/Imagery/M_BasinAerial.M_BasinAerial",
+  "texture": "/Game/SnakeBasin/Imagery/Source/SnakeBasinAerial/Textures/SnakeBasinNAIP.SnakeBasinNAIP",
+  "texture_size": [
+    3072,
+    3072
+  ],
+  "mesh": "/Game/SnakeBasin/Imagery/Source/SnakeBasinAerial/StaticMeshes/SnakeBasinAerial.SnakeBasinAerial",
+  "source_sha256": "3fc065ad7494d2a15d395156299da62880b07a262819ff7a249362dbd9b302a8",
+  "actors": [
+    "Basin daylight",
+    "Basin overview camera",
+    "Basin overview player start",
+    "Snake River Basin | USGS elevation and WBD boundary",
+    "Snake River mainstem | NHDPlus centerline"
+  ]
+}

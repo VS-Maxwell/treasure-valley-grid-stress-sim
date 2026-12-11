@@ -31,3 +31,19 @@ The server binds only `127.0.0.1:8767`. The simulator probes it for at most 1.5 
 - The live image is an optional presentation overlay. USGS 3DEP remains the elevation geometry and authoritative local terrain source.
 - A successful provider response does not create an archival receipt, redistribution permission, scientific validation, or an offline record.
 - Public hosting remains closed until provider terms, quota, origin restrictions, and release attribution are reviewed.
+
+## Snake basin preview on Pal
+
+For the optional live regional image, run the following commands in two shells from the repository root. Serving only the preview directory keeps the rest of the repository outside the web root.
+
+```sh
+python3 tools/esri_gateway.py --imagery-only
+```
+
+```sh
+python3 -m http.server 5173 --bind 127.0.0.1 --directory docs/snake-unreal/preview
+```
+
+Open [the local basin preview](http://127.0.0.1:5173/) and select **Live Esri imagery · Snake Plain**. The extent is 119°W–111°W and 42°N–46°N. Source credits stay visible while the image is drawn. Switching it off releases the decoded raster and restores the terrain. The preview also works directly from its HTML file with the offline layers. The imagery-only gateway reads no credentials. The separate licensed basemap style uses the server-side project key.
+
+With a dedicated Chromium preview tab started with a loopback debugging port, run `node tools/terrain/verify_live_imagery.mjs http://127.0.0.1:9223` to check three pixels inside the regional footprint, two outside, and restored pixels after turning imagery off. Node 22 or later is required for this optional check. The committed receipt describes the Pal software-browser test. No Esri pixels are included.

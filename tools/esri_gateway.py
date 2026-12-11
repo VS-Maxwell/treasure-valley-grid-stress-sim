@@ -226,7 +226,7 @@ def geocode(credential: str, query: str, limit: int) -> dict[str, Any]:
 class GatewayServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, port: int, credential: str, capabilities: dict[str, bool]):
+    def __init__(self, port: int, credential: str | None, capabilities: dict[str, bool]):
         super().__init__((HOST, port), GatewayHandler)
         self.credential = credential
         self.capabilities = capabilities
@@ -289,8 +289,8 @@ class GatewayHandler(BaseHTTPRequestHandler):
                         "status": "ready"
                         if all(self.server.capabilities.values())
                         else "partial",
-                        "credential": "verified",
-                        "credential_source": "operating-system-secret-service",
+                        "credential": "verified" if self.server.credential else "unused",
+                        "credential_source": "operating-system-secret-service" if self.server.credential else None,
                         "capabilities": self.server.capabilities,
                         "imagery_path": "/v1/imagery/treasure-valley.jpg",
                         "offline_runtime": "independent",
@@ -299,6 +299,9 @@ class GatewayHandler(BaseHTTPRequestHandler):
                 )
                 return
             if parsed.path == "/v1/geocode":
+                if self.server.credential is None:
+                    self._json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "geocoding_disabled"})
+                    return
                 parameters = urllib.parse.parse_qs(
                     parsed.query, keep_blank_values=True, max_num_fields=4
                 )
@@ -330,11 +333,17 @@ class GatewayHandler(BaseHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
+    parser.add_argument("--imagery-only", action="store_true",
+                        help="Serve only the public regional imagery without reading a credential")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         raise SystemExit("Port must be between 1024 and 65535")
-    credential = read_esri_credential()
-    capabilities = probe_capabilities(credential)
+    if args.imagery_only:
+        credential = None
+        capabilities = {"basemap_styles": False, "geocoding": False, "public_imagery": True}
+    else:
+        credential = read_esri_credential()
+        capabilities = probe_capabilities(credential)
     server = GatewayServer(args.port, credential, capabilities)
     print(
         f"Treasure Valley Esri gateway ready on http://{HOST}:{args.port} "
