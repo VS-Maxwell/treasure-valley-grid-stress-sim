@@ -33,7 +33,8 @@ terrain.static_mesh_component.set_static_mesh(mesh)
 material = ue.AssetToolsHelpers.get_asset_tools().create_asset(
     "M_Elevation", ROOT, ue.Material, ue.MaterialFactoryNew())
 expr = ue.MaterialEditingLibrary.create_material_expression(material,ue.MaterialExpressionVertexColor)
-ue.MaterialEditingLibrary.connect_material_property(expr,"RGB",ue.MaterialProperty.MP_BASE_COLOR)
+if not ue.MaterialEditingLibrary.connect_material_property(expr,"",ue.MaterialProperty.MP_BASE_COLOR):
+    raise RuntimeError("Cannot connect elevation vertex colors")
 ue.MaterialEditingLibrary.recompile_material(material)
 if not assets.save_loaded_asset(material,False):
     raise RuntimeError("Cannot save elevation material")

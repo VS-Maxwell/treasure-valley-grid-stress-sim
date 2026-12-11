@@ -1,0 +1,14 @@
+[
+  {
+    "material": "/Game/SnakeBasin/M_Elevation",
+    "input": "<MaterialProperty.MP_BASE_COLOR: 5>",
+    "node": "MaterialExpressionVertexColor",
+    "changed": false
+  },
+  {
+    "material": "/Game/SnakeBasin/Hydrography/M_Mainstem",
+    "input": "<MaterialProperty.MP_EMISSIVE_COLOR: 0>",
+    "node": "MaterialExpressionVertexColor",
+    "changed": false
+  }
+]

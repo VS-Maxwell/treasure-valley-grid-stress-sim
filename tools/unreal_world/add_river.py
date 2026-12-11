@@ -26,7 +26,8 @@ material = ue.AssetToolsHelpers.get_asset_tools().create_asset(
 material.set_editor_property("shading_model",ue.MaterialShadingModel.MSM_UNLIT)
 material.set_editor_property("two_sided", True)
 expr = ue.MaterialEditingLibrary.create_material_expression(material,ue.MaterialExpressionVertexColor)
-ue.MaterialEditingLibrary.connect_material_property(expr,"RGB",ue.MaterialProperty.MP_EMISSIVE_COLOR)
+if not ue.MaterialEditingLibrary.connect_material_property(expr,"",ue.MaterialProperty.MP_EMISSIVE_COLOR):
+    raise RuntimeError("Cannot connect mainstem vertex colors")
 ue.MaterialEditingLibrary.recompile_material(material)
 if not assets.save_loaded_asset(material,False):
     raise RuntimeError("Could not save river material")
