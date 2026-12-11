@@ -1,4 +1,12 @@
-# Snake River Sequencer operator exercise
+# Snake River basin and Weiser ecosystem
+
+[Open the 3D Weiser corridor](preview/ecosystem/index.html) · [Download the native Unreal project](downloads/Snake_River_Ecosystem_Unreal_Project.zip) · [Explore the basin overview](preview/index.html)
+
+Open `SnakeRiver/Basin.uproject` in Unreal 5.8.2. The opening level is the Weiser confluence, with a 3 km imagery-textured terrain, optional canopy and mapped water, two cameras, lighting and a player start. The full basin geography and its 23-second Sequencer tour are separate assets in the same project. [Native Weiser actor and material inventory](world/weiser-verified.json) · [Original classroom runtime actor inventory](../../receipts/snake-unreal-entry-actors-20261211.json)
+
+The [source-backed reach routing exercise](../../tools/hydraulics/README.md) uses seven daily discharge values from the USGS Weiser gauge. Its downstream output is illustrative. The scene draws an independently mapped water surface and does not infer depth from discharge.
+
+## Sequencer operator exercise
 
 Use Palimpsest to assemble a short cinematic from an existing Unreal Level Sequence. The exercise teaches a local AI to inspect the scene, propose a timed edit, and produce a version a reviewer can replay. It supplies operator instructions and a practice request. Model fine-tuning is a separate task.
 
