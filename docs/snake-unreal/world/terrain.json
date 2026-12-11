@@ -1,0 +1,44 @@
+{
+  "source_dimensions": [
+    385,
+    273
+  ],
+  "source_geotransform": [
+    -119.2125,
+    0.025,
+    0.0,
+    47.8125,
+    0.0,
+    -0.025000000000000012
+  ],
+  "source_crs": "4269",
+  "crs": "EPSG:5070",
+  "center_easting_northing_m": [
+    -1456903.7837243495,
+    2557445.877541079
+  ],
+  "raster_pixel_m": [
+    3529.7477893978044,
+    -4545.09046510122
+  ],
+  "units": "Uniform 1:1000 visualization scale; glTF metres = physical metres / 1000, one Unreal cm = 10 ground metres",
+  "vertical_exaggeration": 1,
+  "rows": 161,
+  "cols": 201,
+  "valid_vertices": 17426,
+  "triangles": 33863,
+  "lowest_highest_elevation_m": [
+    138.4215087890625,
+    3235.903076171875
+  ],
+  "huc4": [
+    "1704",
+    "1705",
+    "1706"
+  ],
+  "glb_sha256": "65c58e6083a1528426f74ce61e086ec12f06b174fd92e8340253ef6f5a543f7e",
+  "source_dem_sha256": "5b1809b6f78fa1562630e634233b5a44b82569e53a523a13aad5f64a0f87f330",
+  "source_boundary_sha256": "1610033f8bc6f115a519db22d8583463d0e3348dddc0e18c9c16a50ce7d0df36",
+  "source_dem_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-119.2125%2C40.9875%2C-109.5875%2C47.8125&size=385%2C273&bboxSR=4269&imageSR=4269&format=tiff&pixelType=F32&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false&f=image",
+  "vertical_reference": "No vertical transformation; presumed NAVD88 per CONUS 3DEP convention"
+}

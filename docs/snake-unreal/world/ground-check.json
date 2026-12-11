@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "trace": "complex Visibility channel vertical ray; static map collision",
+  "checks": [
+    {
+      "unreal_xy_cm": [
+        0,
+        0
+      ],
+      "terrain_hit": true,
+      "height_cm": 218.73902520498814
+    },
+    {
+      "unreal_xy_cm": [
+        6000,
+        -5000
+      ],
+      "terrain_hit": true,
+      "height_cm": 193.44793217752522
+    },
+    {
+      "unreal_xy_cm": [
+        -12000,
+        8000
+      ],
+      "terrain_hit": true,
+      "height_cm": 130.72930414634357
+    },
+    {
+      "unreal_xy_cm": [
+        12000,
+        9000
+      ],
+      "terrain_hit": true,
+      "height_cm": 206.12336624183808
+    },
+    {
+      "unreal_xy_cm": [
+        -21000,
+        -6000
+      ],
+      "terrain_hit": true,
+      "height_cm": 163.81722891752543
+    },
+    {
+      "unreal_xy_cm": [
+        21000,
+        7000
+      ],
+      "terrain_hit": true,
+      "height_cm": 203.34502914640143
+    },
+    {
+      "unreal_xy_cm": [
+        75000,
+        75000
+      ],
+      "terrain_hit": false
+    }
+  ],
+  "terrain_hits": 6
+}
