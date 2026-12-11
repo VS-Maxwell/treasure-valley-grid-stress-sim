@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-12-11T16:46:30.456Z",
+  "loaded": true,
+  "credit_visible": true,
+  "size": [
+    1600,
+    800
+  ],
+  "changed": [
+    true,
+    true,
+    true,
+    false,
+    false
+  ],
+  "original_pixels_restored": true,
+  "released": true,
+  "checks": "Three pixels inside the Esri footprint and two outside; toggled the live layer off again."
+}

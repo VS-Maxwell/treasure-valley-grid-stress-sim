@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-09-14T18:47:00Z",
+  "updated_at": "2026-12-11T16:47:00Z",
   "release_rule": "No model weight, adapter, tokenizer, or generated model artifact inherits the project code license. Every active model requires an exact artifact hash and verified upstream terms.",
   "models": [
     {
@@ -53,6 +53,23 @@
         "Requires held-out comparison to accepted pandapower runs",
         "Must disclose domain limits and error metrics",
         "Cannot be labeled validated without reviewer acceptance"
+      ]
+    },
+    {
+      "id": "pal-smollm3-shot-edit-cpu",
+      "role": "Single local Sequencer edit proposal",
+      "provider": "Existing Forge model installation",
+      "model_name": "SmolLM3-3B_IQ4_XS.gguf",
+      "version": "IQ4_XS",
+      "local_path": null,
+      "sha256": "342fe3669e6db39bf9b9b514923f2af4a7d6b069efb45cc8f583cfc31cb75553",
+      "license": "Exact local quantization provenance unverified",
+      "bundled": false,
+      "status": "local-inference-tested",
+      "constraints": [
+        "No weights distributed",
+        "24 fps illustrative camera edit tested on CPU",
+        "Independent bounds and UE asset checks precede use"
       ]
     }
   ]
