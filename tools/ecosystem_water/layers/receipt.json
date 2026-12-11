@@ -1,0 +1,16 @@
+{
+  "landcover": "ESA WorldCover 2021 v200 class 80 (permanent water bodies), CC BY 4.0",
+  "worldcover_sha256": "0ffb5926a49d5381c9615a7163af1c1d9d2406a4dff83ab679b761a2b9037931",
+  "terrain_glb_sha256": "2040e96ba98bed71a4a43179bbcc92792b00bd67178d04ab728dbbdc90699b61",
+  "glb_sha256": "d9cc544a3180d9fbc29aafe60fccd1074badbf172f2bef65118d6028551b1839",
+  "mapped_water_cells": 5987,
+  "rendered_interior_cells": 4742,
+  "rendered_area_m2": 474200,
+  "shoreline_cells_excluded": 1245,
+  "cell_size_m": 10,
+  "triangles": 9484,
+  "vertices": 5337,
+  "overlay_separation_m": 0.15,
+  "height": "Underlying triangulated 3DEP terrain plus display offset; no modeled stage.",
+  "appearance": "10% alpha, static PBR specular highlight. No velocity, direction or flood extent inferred."
+}

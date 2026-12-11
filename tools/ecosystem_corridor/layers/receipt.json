@@ -1,0 +1,120 @@
+{
+  "dataset": "Weiser Snake River confluence, imagery draped over measured bare-earth terrain",
+  "horizontal_crs": "EPSG:32611",
+  "bounds": [
+    500180,
+    4897810,
+    503180,
+    4900810
+  ],
+  "origin_easting_northing_m": [
+    501680,
+    4899310
+  ],
+  "glTF_axes_m": {
+    "x": "east",
+    "y": "3DEP elevation minus 600 m",
+    "z": "south"
+  },
+  "classification": "Reconstruction from public orthophotography and bare-earth DEM",
+  "surface_limitation": "Water appearance comes from aerial imagery. DEM does not measure submerged channel bathymetry. Buildings and trees appear in the photograph.",
+  "vertical_exaggeration": 1,
+  "grid_spacing_m": 10,
+  "grid_shape": [
+    301,
+    301
+  ],
+  "min_elevation_m": 637.082763671875,
+  "max_elevation_m": 681.8844604492188,
+  "triangles": 180000,
+  "texture_pixels": [
+    2048,
+    2048
+  ],
+  "texture_ground_sample_m": 1.46484375,
+  "acquisition_dates_naip": [
+    "2021-05-13",
+    "2021-06-26",
+    "2022-07-22"
+  ],
+  "naip_source_tiles": [
+    {
+      "Name": "m_4411641_sw_11_060_20210513",
+      "OBJECTID": 51092,
+      "State": "ID",
+      "Year": 2021,
+      "agency": "USDA",
+      "resolution_value": 0.6,
+      "resolution_units": "METER"
+    },
+    {
+      "Name": "m_4411649_nw_11_060_20210513",
+      "OBJECTID": 51122,
+      "State": "ID",
+      "Year": 2021,
+      "agency": "USDA",
+      "resolution_value": 0.6,
+      "resolution_units": "METER"
+    },
+    {
+      "Name": "m_4411748_se_11_060_20210626",
+      "OBJECTID": 51210,
+      "State": "ID",
+      "Year": 2021,
+      "agency": "USDA",
+      "resolution_value": 0.6,
+      "resolution_units": "METER"
+    },
+    {
+      "Name": "m_4411756_ne_11_060_20210626",
+      "OBJECTID": 51212,
+      "State": "ID",
+      "Year": 2021,
+      "agency": "USDA",
+      "resolution_value": 0.6,
+      "resolution_units": "METER"
+    },
+    {
+      "Name": "m_4411649_nw_11_030_20220722",
+      "OBJECTID": 157688,
+      "State": "OR",
+      "Year": 2022,
+      "agency": "USDA",
+      "resolution_value": 0.3,
+      "resolution_units": "METER"
+    },
+    {
+      "Name": "m_4411756_ne_11_030_20220722",
+      "OBJECTID": 157901,
+      "State": "OR",
+      "Year": 2022,
+      "agency": "USDA",
+      "resolution_value": 0.3,
+      "resolution_units": "METER"
+    }
+  ],
+  "dem_service_description": "The USGS 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service is based on multi-resolution USGS DEM sources and provides dynamic functions for visualization. These functions include: Hillshade, Aspect Map, Hillshade Stretched, Multi-directional Hillshade, Slope Map, Elevation Tinted Hillshade, Contour. In addition the OGC Web Map Service (WMS) and Web Coverage Service (WCS) interfaces are enabled. Data available in this map service reflects all 3DEP DEM data published as of November 23, 2026.",
+  "data_rights": {
+    "imagery": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+    "elevation": "https://www.usgs.gov/3d-elevation-program/about-3dep-products-services"
+  },
+  "source": {
+    "weiser-2021-2022.jpg": {
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bboxSR=32611&imageSR=32611&interpolation=RSP_BilinearInterpolation&f=image&bbox=500180%2C4897810%2C503180%2C4900810&size=2048%2C2048&format=jpg&bandIds=0%2C1%2C2&compressionQuality=93&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B51092%2C+51122%2C+51210%2C+51212%2C+157688%2C+157901%5D%7D",
+      "sha256": "12ad554be7c738bb6f7f85190ddfa48c36ca6196625bf53f3380da36b5b49bb4"
+    },
+    "elevation.tif": {
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bboxSR=32611&imageSR=32611&interpolation=RSP_BilinearInterpolation&f=image&bbox=500175%2C4897805%2C503185%2C4900815&size=301%2C301&format=tiff&pixelType=F32&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D",
+      "sha256": "1f9d500df0443b2f344993d16af141217937fc36f15010c32bd11f9d763563f6"
+    },
+    "catalog.json": {
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?geometry=500180%2C4897810%2C503180%2C4900810&geometryType=esriGeometryEnvelope&inSR=32611&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A&f=json",
+      "sha256": "8dfb099be7599727897f3433e061796905047c6c9de91f624fcd0094541dbe63"
+    },
+    "elevmeta.json": {
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=json",
+      "sha256": "9428df3521117ef7e2ccf52bfac11ef18502447de61f21e4a445b8078b2beef8"
+    }
+  },
+  "glb_sha256": "2040e96ba98bed71a4a43179bbcc92792b00bd67178d04ab728dbbdc90699b61"
+}
