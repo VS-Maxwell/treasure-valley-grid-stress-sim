@@ -3,7 +3,17 @@
   "EngineAssociation": "5.8",
   "Description": "Snake River basin terrain and hydrography overview",
   "Plugins": [
-    {"Name":"PythonScriptPlugin","Enabled":true},
-    {"Name":"SequencerScripting","Enabled":true}
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    },
+    {
+      "Name": "SequencerScripting",
+      "Enabled": true
+    },
+    {
+      "Name": "AndroidFileServer",
+      "Enabled": false
+    }
   ]
 }
