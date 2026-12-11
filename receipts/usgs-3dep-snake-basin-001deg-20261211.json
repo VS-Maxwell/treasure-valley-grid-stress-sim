@@ -1,0 +1,45 @@
+{
+  "id": "usgs-3dep-snake-basin-001deg",
+  "acquired_utc_date": "2026-12-11",
+  "provider": "USGS National Map 3D Elevation Program (3DEP)",
+  "source_service": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+  "source_request": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-119.1%2C41.1%2C-109.7%2C47.7&bboxSR=4326&imageSR=4326&size=940%2C660&adjustAspectRatio=false&format=tiff&pixelType=F32&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+  "service_update_note": "Service metadata attributes this 3DEP mosaic to November 24, 2026.",
+  "source_file": "data/basin-relief/usgs-3dep-snake-basin-001deg.tif",
+  "source_product": "Bare earth 3DEP multi-resolution DEM dynamic service, unstyled sample values, bilinear export",
+  "coverage": "Rectangle containing the Snake River watershed envelope plus surrounding land; apply the WBD boundary for a watershed view.",
+  "bbox_west_south_east_north": [
+    -119.1,
+    41.1,
+    -109.7,
+    47.7
+  ],
+  "width": 940,
+  "height": 660,
+  "horizontal_crs": "EPSG:4326",
+  "gdal_geotransform": [
+    -119.1,
+    0.01,
+    0,
+    47.7,
+    0,
+    -0.01
+  ],
+  "pixel_registration": "Area. First sample center is (-119.095, 47.695). Columns increase east and rows increase south.",
+  "stored_type": "Float32",
+  "elevation_unit": "metre",
+  "vertical_basis": "NAVD88 per USGS CONUS seamless DEM convention. GeoTIFF declares only its horizontal CRS. No vertical transformation applied or independently benchmarked.",
+  "rights": "USGS 3DEP, public domain",
+  "product_specification": "https://pubs.usgs.gov/tm/11b9/tm11B9.pdf",
+  "purpose": "Coarse basin overview. Bilinear 0.01-degree samples smooth relief and do not resolve channel geometry or reach-scale hydraulics.",
+  "verified": {
+    "sha256": "2ae484f403515e5b95514c1ac6c27981a9673d7739322658cb358e5fa562ebdc",
+    "bytes": 3146918,
+    "valid_count": 620400,
+    "nodata_count": 0,
+    "elevation_range_m": [
+      103.94131469726562,
+      3744.62451171875
+    ]
+  }
+}

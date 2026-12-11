@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-12-11T16:42:09.048149+00:00",
+  "horizontal_crs": "OGC:CRS84",
+  "axis_order": [
+    "longitude",
+    "latitude"
+  ],
+  "wbd_huc4": {
+    "1704": "Upper Snake",
+    "1705": "Middle Snake",
+    "1706": "Lower Snake"
+  },
+  "wbd_huc6": [
+    {
+      "huc6": "170401",
+      "name": "Snake Headwaters",
+      "areasqkm": 14860.05
+    },
+    {
+      "huc6": "170402",
+      "name": "Upper Snake",
+      "areasqkm": 78049.85
+    },
+    {
+      "huc6": "170501",
+      "name": "Middle Snake-Boise",
+      "areasqkm": 85150.16
+    },
+    {
+      "huc6": "170502",
+      "name": "Middle Snake-Powder",
+      "areasqkm": 10645.59
+    },
+    {
+      "huc6": "170601",
+      "name": "Lower Snake",
+      "areasqkm": 30197.95
+    },
+    {
+      "huc6": "170602",
+      "name": "Salmon",
+      "areasqkm": 36248.15
+    },
+    {
+      "huc6": "170603",
+      "name": "Clearwater",
+      "areasqkm": 24318.13
+    }
+  ],
+  "area_sq_km_from_provider": 279469.87,
+  "mainstem_reaches": 1516,
+  "headwater_comid": 23123613,
+  "confluence_comid": 23475172,
+  "endpoint_continuity": "every pair of successive source coordinates matches",
+  "polygon_display_tolerance_degrees": 0.0005,
+  "line_display_tolerance_degrees": 0.0002,
+  "sources": {
+    "subregions.geojson": {
+      "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/2/query?where=huc4+IN+%28%271704%27%2C%271705%27%2C%271706%27%29&outFields=huc4%2Cname%2Careasqkm%2Ctnmid&returnGeometry=true&outSR=4326&f=geojson",
+      "bytes": 11304178,
+      "sha256": "c52c5c73fb6a0f9feda5c980ef8f76fa94942f9abe6607e949586de91527a9c5"
+    },
+    "huc6.json": {
+      "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/3/query?where=huc6+LIKE+%271704%25%27+OR+huc6+LIKE+%271705%25%27+OR+huc6+LIKE+%271706%25%27&outFields=huc6%2Cname%2Careasqkm&returnGeometry=false&f=json",
+      "bytes": 922,
+      "sha256": "e43b7fe4a68102a82633c69251d5469331bc186754e5b9f0d9b8581c6707a1ea"
+    },
+    "downstream-navigation.geojson": {
+      "url": "https://api.water.usgs.gov/nldi/linked-data/comid/23123613/navigation/DM/flowlines?f=json&distance=1900",
+      "bytes": 421010,
+      "sha256": "4fcfe03d35371073105148e1c8c78a0f35904af1ec7149c735299d9c2e6798c4"
+    }
+  },
+  "outputs_sha256": {
+    "snake-mainstem.geojson": "a2afd6f43dd6264a17edb1dbe2aaff65cf1712de496a8a5f33530309b6ef3cc6",
+    "snake-basin.geojson": "d9a0efc74ef349d4b1a03b26154bb61f94b75d2fc8a1df056f80c37222d5410a",
+    "snake-subregions.geojson": "7e987fc8557d52dd721c750d0543c5076d0bcfb366f8f631ae8c774d995d1629"
+  }
+}
