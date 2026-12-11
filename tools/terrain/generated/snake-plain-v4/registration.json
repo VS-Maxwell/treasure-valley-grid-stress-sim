@@ -1,0 +1,57 @@
+{
+  "source_id": "usgs-3dep-snake-plain-terrain-v4",
+  "source_sha256": "dfae5691cde8ef59e499aa6c0b6fa454b9663ed934a641b2247ce1caa990635c",
+  "r16_sha256": "9ebbbb894e4eb56518e23d6fea0f07b606fd39205d338ab87995f0dd0de16824",
+  "scope": "Source rectangle only; basin coverage unverified",
+  "bounds_degrees": {
+    "west": -119.0,
+    "east": -111.0,
+    "south": 42.0,
+    "north": 46.0
+  },
+  "input_vertices_xy": [
+    401,
+    201
+  ],
+  "output_vertices_xy": [
+    442,
+    253
+  ],
+  "components_xy": [
+    7,
+    4
+  ],
+  "quads_per_section": 63,
+  "sections_per_component": 1,
+  "projection": "+proj=eqc +lat_ts=44 +lat_0=44 +lon_0=-115 +R=6371008.8 +units=m",
+  "source_horizontal_datum": "NAD83",
+  "vertical_datum": "NAVD88",
+  "unreal_axes": [
+    "east",
+    "south",
+    "up"
+  ],
+  "northwest_vertex_xy_cm": [
+    -31994818.725531943,
+    -22239016.04670658
+  ],
+  "southeast_vertex_xy_cm": [
+    31994818.725531943,
+    22239016.04670658
+  ],
+  "scale_xyz": [
+    145101.21870989545,
+    176500.12735481412,
+    3200.0
+  ],
+  "z_location_cm": 300000,
+  "height_quantum_m": 0.25,
+  "heightmap": "landscape.png",
+  "raw_heightmap": "landscape.r16",
+  "endianness": "little",
+  "row_zero": "north",
+  "source_min_max_m": [
+    103.9000015258789,
+    3570.421142578125
+  ]
+}

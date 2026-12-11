@@ -1,0 +1,63 @@
+{
+  "source_id": "usgs-3dep-snake-basin-001deg",
+  "source_sha256": "8bb14a1b11cb203169f8823d7faa4a4b290351f8f8a7241e1c6c97194bb14c21",
+  "r16_sha256": "79d518bce2fa639905b98bc6bc31a8312618dc4731560febe64a7d0515f93fff",
+  "scope": "Overview rectangle enclosing WBD HUC4 1704, 1705 and 1706",
+  "bounds_degrees": {
+    "west": -119.095,
+    "east": -109.705,
+    "north": 47.695,
+    "south": 41.105000000000004
+  },
+  "input_vertices_xy": [
+    940,
+    660
+  ],
+  "output_vertices_xy": [
+    946,
+    694
+  ],
+  "components_xy": [
+    15,
+    11
+  ],
+  "quads_per_section": 63,
+  "sections_per_component": 1,
+  "projection": "+proj=eqc +lat_ts=44 +lat_0=44 +lon_0=-115 +R=6371008.8 +units=m",
+  "source_horizontal_datum": "WGS84",
+  "vertical_datum": "NAVD88",
+  "unreal_axes": [
+    "east",
+    "south",
+    "up"
+  ],
+  "northwest_vertex_xy_cm": [
+    -32754695.670263316,
+    -41086582.14629041
+  ],
+  "southeast_vertex_xy_cm": [
+    42353141.287922926,
+    32190975.727607735
+  ],
+  "scale_xyz": [
+    79479.19254834522,
+    105739.62175165678,
+    3200.0
+  ],
+  "z_location_cm": 300000,
+  "height_quantum_m": 0.25,
+  "heightmap": "landscape.png",
+  "raw_heightmap": "landscape.r16",
+  "endianness": "little",
+  "row_zero": "north",
+  "source_min_max_m": [
+    103.94131469726562,
+    3744.62451171875
+  ],
+  "source_geotiff_sha256": "2ae484f403515e5b95514c1ac6c27981a9673d7739322658cb358e5fa562ebdc",
+  "source_pixel_spacing_degrees": [
+    0.01,
+    0.01
+  ],
+  "vertical_reference_basis": "USGS CONUS 3DEP convention; the GeoTIFF declares only a horizontal CRS"
+}
