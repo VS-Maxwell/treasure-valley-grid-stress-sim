@@ -1,4 +1,4 @@
-"""Write a PNG of one live TreasureValleySimulator X11 window to stdout.
+"""Write a PNG of one live TreasureValleySimulator or ForgeGameShell X11 window to stdout.
 
 Run inside its graphical session: python3 capture_x11_game.py 0xWINDOW > game.png
 Uses a temporary automatic XComposite redirection released on process exit.
@@ -41,8 +41,8 @@ def capture(window):
             raise ValueError("The specified window has no title")
         title_text = title.value.decode("utf-8", errors="replace")
         function(x11, "XFree", c.c_int, c.c_void_p)(title)
-        if not (title_text == "TreasureValleySimulator"
-                or title_text.startswith("TreasureValleySimulator (")):
+        titles = ("TreasureValleySimulator", "ForgeGameShell")
+        if not any(title_text == name or title_text.startswith(name + " (") for name in titles):
             raise ValueError("The specified window is not the simulator game")
         function(composite, "XCompositeRedirectWindow", None, display_type, xid, c.c_int)(
             display, window, 0)
