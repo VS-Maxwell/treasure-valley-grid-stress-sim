@@ -1,0 +1,153 @@
+{
+  "captured_date": "2026-12-11",
+  "host": "Palimpsest",
+  "engine": "Unreal Engine 5.8.2 Development",
+  "binary_sha256": "9454d2cbf85e9309896ea7bf63bf95c531277d65f620974a858afbb39d4a02ba",
+  "world": "/Engine/Maps/Entry.Entry",
+  "world_source": "Visible Vulkan classroom instance startup log",
+  "actors_source": "Independent unattended NullRHI launch of the same packaged binary, OBJ LIST CLASS=Actor filtered to the active persistent level",
+  "name_scope": "Runtime object names from the isolated launch; suffixes are ephemeral. Editor labels were unavailable.",
+  "actor_count": 35,
+  "actors": [
+    {
+      "class": "AbstractNavData",
+      "object_name": "AbstractNavData-Default"
+    },
+    {
+      "class": "Actor",
+      "object_name": "ChaosDebugDrawActor"
+    },
+    {
+      "class": "BuoyancyManager",
+      "object_name": "BuoyancyManager_2147482440"
+    },
+    {
+      "class": "DefaultPhysicsVolume",
+      "object_name": "DefaultPhysicsVolume_2147482424"
+    },
+    {
+      "class": "DirectionalLight",
+      "object_name": "DirectionalLight_2147482202"
+    },
+    {
+      "class": "ExponentialHeightFog",
+      "object_name": "ExponentialHeightFog_2147482204"
+    },
+    {
+      "class": "GameNetworkManager",
+      "object_name": "GameNetworkManager_2147482406"
+    },
+    {
+      "class": "GameSession",
+      "object_name": "GameSession_2147482409"
+    },
+    {
+      "class": "GameStateBase",
+      "object_name": "GameStateBase_2147482407"
+    },
+    {
+      "class": "GameplayDebuggerCategoryReplicator",
+      "object_name": "GameplayDebuggerCategoryReplicator_2147482390"
+    },
+    {
+      "class": "GameplayDebuggerPlayerManager",
+      "object_name": "GameplayDebuggerPlayerManager_2147482422"
+    },
+    {
+      "class": "HUD",
+      "object_name": "HUD_2147482392"
+    },
+    {
+      "class": "ParticleEventManager",
+      "object_name": "ParticleEventManager_2147482408"
+    },
+    {
+      "class": "PlayerCameraManager",
+      "object_name": "PlayerCameraManager_2147482401"
+    },
+    {
+      "class": "PlayerStart",
+      "object_name": "PlayerStart0"
+    },
+    {
+      "class": "PlayerState",
+      "object_name": "PlayerState_2147482402"
+    },
+    {
+      "class": "PostProcessVolume",
+      "object_name": "PostProcessVolume_2147482205"
+    },
+    {
+      "class": "SkyAtmosphere",
+      "object_name": "SkyAtmosphere_2147482206"
+    },
+    {
+      "class": "SkyLight",
+      "object_name": "SkyLight_2147482203"
+    },
+    {
+      "class": "SpectatorPawn",
+      "object_name": "SpectatorPawn_2147482396"
+    },
+    {
+      "class": "TVAquiferBottomActor",
+      "object_name": "TVAquiferBottomActor_2147482223"
+    },
+    {
+      "class": "TVCameraPawn",
+      "object_name": "TVCameraPawn_2147482391"
+    },
+    {
+      "class": "TVDamActor",
+      "object_name": "TVDamActor_2147482237"
+    },
+    {
+      "class": "TVEnergyActor",
+      "object_name": "TVEnergyActor_2147482215"
+    },
+    {
+      "class": "TVEspamWaterActor",
+      "object_name": "TVEspamWaterActor_2147482227"
+    },
+    {
+      "class": "TVGameMode",
+      "object_name": "TVGameMode_2147482415"
+    },
+    {
+      "class": "TVGridActor",
+      "object_name": "TVGridActor_2147482239"
+    },
+    {
+      "class": "TVGridTopologyActor",
+      "object_name": "TVGridTopologyActor_2147482212"
+    },
+    {
+      "class": "TVObservedWellActor",
+      "object_name": "TVObservedWellActor_2147482230"
+    },
+    {
+      "class": "TVPlayerController",
+      "object_name": "TVPlayerController_2147482403"
+    },
+    {
+      "class": "TVSplatActor",
+      "object_name": "TVSplatActor_2147482208"
+    },
+    {
+      "class": "TVTerrainActor",
+      "object_name": "TVTerrainActor_2147482245"
+    },
+    {
+      "class": "TVWaterActor",
+      "object_name": "TVWaterActor_2147482234"
+    },
+    {
+      "class": "TVWatershedActor",
+      "object_name": "TVWatershedActor_2147482242"
+    },
+    {
+      "class": "WorldSettings",
+      "object_name": "WorldInfo_1"
+    }
+  ]
+}

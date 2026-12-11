@@ -1,0 +1,36 @@
+{
+  "engine": "5.8.2-56702186+++UE5+Release-5.8",
+  "world": "synthetic exercise",
+  "camera": "CineCameraActor",
+  "camera_cut_verified": true,
+  "motion_keys_x_cm": [
+    0,
+    2400
+  ],
+  "source_master": {
+    "output": "/Game/SnakeSequenceLab/Run_96134afb59f049c0b69d926095e7fcae/Master48",
+    "display_rate": "24",
+    "shots": [
+      {
+        "sequence": "/Game/SnakeSequenceLab/Run_96134afb59f049c0b69d926095e7fcae/CorridorCamera",
+        "start": 0,
+        "end": 48
+      }
+    ],
+    "end_exclusive": 48,
+    "status": "saved"
+  },
+  "edited_master": {
+    "output": "/Game/SnakeSequenceLab/Run_96134afb59f049c0b69d926095e7fcae/Master36",
+    "display_rate": "24",
+    "shots": [
+      {
+        "sequence": "/Game/SnakeSequenceLab/Run_96134afb59f049c0b69d926095e7fcae/CorridorCamera",
+        "start": 0,
+        "end": 36
+      }
+    ],
+    "end_exclusive": 36,
+    "status": "saved"
+  }
+}
